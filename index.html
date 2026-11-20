@@ -699,7 +699,7 @@ body.readonly-mode [onclick*="pickRestore"]{opacity:.45;pointer-events:none}
         <div class="subtotal wood"><span id="wood-subtotal-label">إجمالي تكلفة الخشب (منفصلة)</span><b id="wood-total">0</b></div>
         <div class="wood-payment-grid">
           <div class="w-item"><span>💵 إجمالي الخشب</span><b id="wood-total-display">0</b></div>
-          <div class="w-item"><span>✅ المسدد من الخشب</span><input id="wood-paid-input" type="number" min="0" step="any" placeholder="0"></div>
+          <div class="w-item"><span>✅ المسدد من الخشب</span><input id="wood-paid-input" type="number" min="0" step="any" placeholder="0" oninput="onWoodPaid(this.value)"></div>
           <div class="w-item remaining" id="wood-remaining-item"><span>⏳ المتبقي</span><b id="wood-remaining-display">0</b></div>
         </div>
       </div>
@@ -1466,7 +1466,7 @@ function updateTotals(){
   $('wood-total-display').textContent = money(t.wood);
   $('wood-remaining-display').textContent = money(t.woodRemaining);
   $('wood-remaining-item').classList.toggle('neg', t.woodRemaining < 0);
-  const wp = $('wood-paid-input'); if(wp && wp.value !== String(t.woodPaid || '')) wp.value = t.woodPaid || '';
+  const wp = $('wood-paid-input'); if(wp && document.activeElement !== wp && num(wp.value) !== t.woodPaid) wp.value = t.woodPaid || '';
 
   $('misc-total').textContent = money(sum('misc'));
   $('concrete-total').textContent = money(cLabor);
@@ -1711,8 +1711,9 @@ function onProjectField(f, v){
 
 function onWoodPaid(v){
   if(!canCurrentUserEdit()) return toast('حسابك للقراءة فقط ولا يملك صلاحية التعديل', 'err');
-  pushUndo();
-  currentProject.project.woodPaid = num(v);
+  if(!currentProject) return;
+  const val = Math.max(0, num(v));
+  currentProject.project.woodPaid = val;
   updateTotals();
   saveStorage();
 }
