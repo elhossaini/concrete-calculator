@@ -442,7 +442,7 @@ td.labor-cell input[data-field=laborInput].invalid{background:#fef2f2;border-col
 [data-theme="dark"] .auth-footer{border-top-color:#334155;color:#64748b}
 
 /* BUDGET */
-.budget-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.budget-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .bs-item{background:var(--soft);border:1.5px solid var(--border);border-radius:12px;padding:12px;text-align:center;transition:.2s}
 .bs-item span{display:block;font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:4px}
 .bs-item b{font-size:1.05rem;font-weight:900;color:var(--primary);direction:ltr}
@@ -454,6 +454,10 @@ td.labor-cell input[data-field=laborInput].invalid{background:#fef2f2;border-col
 .bs-item.remain b{color:#92400e}
 .bs-item.remain.neg{background:linear-gradient(135deg,#fef2f2,#fff);border-color:#fecaca}
 .bs-item.remain.neg b{color:var(--red)}
+.bs-item.profit{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#6ee7b7}
+.bs-item.profit b{color:var(--green)}
+.bs-item.profit.neg{background:linear-gradient(135deg,#fef2f2,#fee2e2);border-color:#fecaca}
+.bs-item.profit.neg b{color:var(--red)}
 [data-theme="dark"] .bs-item{background:var(--card);border-color:var(--border)}
 [data-theme="dark"] .bs-item b{color:#93c5fd}
 [data-theme="dark"] .bs-item.total{background:linear-gradient(135deg,#2e1065,#1e293b);border-color:#7c3aed}
@@ -464,6 +468,10 @@ td.labor-cell input[data-field=laborInput].invalid{background:#fef2f2;border-col
 [data-theme="dark"] .bs-item.remain b{color:#fbbf24}
 [data-theme="dark"] .bs-item.remain.neg{background:linear-gradient(135deg,#7f1d1d,#4a1a1a);border-color:#991b1b}
 [data-theme="dark"] .bs-item.remain.neg b{color:#fca5a5}
+[data-theme="dark"] .bs-item.profit{background:linear-gradient(135deg,#052e16,#1e293b);border-color:#166534}
+[data-theme="dark"] .bs-item.profit b{color:#86efac}
+[data-theme="dark"] .bs-item.profit.neg{background:linear-gradient(135deg,#7f1d1d,#4a1a1a);border-color:#991b1b}
+[data-theme="dark"] .bs-item.profit.neg b{color:#fca5a5}
 
 .budget-total-field{margin-top:14px;padding:12px;background:var(--soft);border-radius:12px;border:1.5px dashed var(--border)}
 .budget-total-field label{font-size:.78rem;font-weight:800;color:var(--muted);display:block;margin-bottom:8px}
@@ -474,7 +482,7 @@ td.labor-cell input[data-field=laborInput].invalid{background:#fef2f2;border-col
 .btn-budget-action:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .btn-budget-action:active{transform:scale(.97)}
 
-.budget-totals-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;padding:12px;background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1.5px solid #ddd6fe;border-radius:12px}
+.budget-totals-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;padding:12px;background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1.5px solid #ddd6fe;border-radius:12px}
 [data-theme="dark"] .budget-totals-row{background:linear-gradient(135deg,#2e1065,#1e293b);border-color:#7c3aed}
 .btr-item{text-align:center}
 .btr-item span{display:block;font-size:.7rem;font-weight:700;color:var(--muted);margin-bottom:3px}
@@ -491,6 +499,30 @@ td.labor-cell input[data-field=laborInput].invalid{background:#fef2f2;border-col
 [data-theme="dark"] .budget-card h2{color:#c4b5fd}
 .budget-card h2::before{background:var(--purple)}
 .budget-card thead th{background:var(--purple)}
+.budget-warning{margin-top:12px;padding:10px 14px;border-radius:11px;font-size:.82rem;font-weight:800;display:flex;align-items:center;gap:8px;border:1.5px solid #fde68a;background:#fef3c7;color:#92400e}
+.budget-warning.ok{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
+.budget-warning.over{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+[data-theme="dark"] .budget-warning{background:#3f2d0a;border-color:#78350f;color:#fbbf24}
+[data-theme="dark"] .budget-warning.ok{background:#052e16;border-color:#166534;color:#86efac}
+[data-theme="dark"] .budget-warning.over{background:#7f1d1d;border-color:#991b1b;color:#fca5a5}
+.partner-dist-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.pdist-item{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
+[data-theme="dark"] .pdist-item{background:#0f172a;border-color:#334155}
+.pdist-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:800;margin-bottom:5px;gap:8px;flex-wrap:wrap}
+.pdist-track{height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+[data-theme="dark"] .pdist-track{background:#334155}
+.pdist-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#7c3aed,#10b981);transition:width .4s ease}
+.settle-pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:.74rem;font-weight:800;direction:ltr;white-space:nowrap}
+.settle-pill.due-to{background:#dcfce7;color:#15803d}
+.settle-pill.due-from{background:#fee2e2;color:#b91c1c}
+.settle-pill.settled{background:#f1f5f9;color:#64748b}
+[data-theme="dark"] .settle-pill.due-to{background:#052e16;color:#86efac}
+[data-theme="dark"] .settle-pill.due-from{background:#7f1d1d;color:#fca5a5}
+[data-theme="dark"] .settle-pill.settled{background:#334155;color:#cbd5e1}
+.btn-settle-mini{background:#f5f3ff;color:var(--purple);border:1px solid #ddd6fe;border-radius:7px;padding:4px 8px;font-family:inherit;font-size:.72rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn-settle-mini:hover{background:var(--purple);color:#fff}
+[data-theme="dark"] .btn-settle-mini{background:#2e1065;border-color:#7c3aed;color:#c4b5fd}
+.budget-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
 
 @media print{
   @page{size:A4;margin:10mm}
@@ -537,8 +569,7 @@ td.labor-cell input[data-field=laborInput].invalid{background:#fef2f2;border-col
   .modal{padding:18px;border-radius:14px}
   .user-name{display:none}
   .budget-summary{grid-template-columns:1fr 1fr}
-  .budget-summary .bs-item:nth-child(3){grid-column:1 / -1}
-  .budget-totals-row{grid-template-columns:1fr;gap:6px}
+  .budget-totals-row{grid-template-columns:1fr 1fr;gap:6px}
   .budget-total-row{flex-direction:column}
   .nav-tab{font-size:.78rem;padding:8px 12px}
 }
@@ -559,6 +590,63 @@ body.readonly-mode [onclick*="resetAll"],
 body.readonly-mode [onclick*="saveNow"],
 body.readonly-mode [onclick*="restoreJSON"],
 body.readonly-mode [onclick*="pickRestore"]{opacity:.45;pointer-events:none}
+
+
+/* PROFITS PAGE & SUBPAGE BAR */
+.btn-profits-open{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border:0;border-radius:9px;padding:6px 12px;font-family:inherit;font-size:.76rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 3px 10px -3px rgba(22,163,74,.45);transition:.15s;white-space:nowrap}
+.btn-profits-open:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.card h2 .btn-profits-open{margin-inline-start:auto}
+.card h2 .btn-profits-open + .collapse-icon{margin-inline-start:6px}
+.subpage-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#059669,#15803d);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:14px;box-shadow:var(--shadow)}
+.subpage-title{font-size:1rem;font-weight:900;letter-spacing:-.2px}
+.btn-back-subpage{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:9px;padding:7px 13px;font-family:inherit;font-size:.82rem;font-weight:800;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn-back-subpage:hover{background:rgba(255,255,255,.3)}
+
+.profits-card{border:1.5px solid #bbf7d0}
+[data-theme="dark"] .profits-card{border-color:#166534}
+.profits-card h2{color:var(--green)}
+[data-theme="dark"] .profits-card h2{color:#86efac}
+.profits-card h2::before{background:var(--green)}
+.profits-card thead th{background:var(--green)}
+.profits-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:14px}
+.ph-box{background:var(--soft);border:1.5px solid var(--border);border-radius:13px;padding:13px 12px;text-align:center;transition:.2s}
+.ph-box span{display:block;font-size:.73rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+.ph-box b{font-size:1.12rem;font-weight:900;color:var(--primary);direction:ltr;display:block}
+.ph-box small{display:block;font-size:.66rem;font-weight:700;color:var(--muted);margin-top:3px}
+.ph-box.rev{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#bfdbfe}
+.ph-box.rev b{color:var(--primary-2)}
+.ph-box.cost{background:linear-gradient(135deg,#fff1f2,#ffe4e6);border-color:#fecdd3}
+.ph-box.cost b{color:var(--red)}
+.ph-box.gross{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#bbf7d0}
+.ph-box.gross b{color:var(--green)}
+.ph-box.gross.neg{background:linear-gradient(135deg,#fef2f2,#fee2e2);border-color:#fecaca}
+.ph-box.gross.neg b{color:var(--red)}
+.ph-box.net{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#6ee7b7}
+.ph-box.net b{color:#047857}
+.ph-box.net.neg{background:linear-gradient(135deg,#fef2f2,#fee2e2);border-color:#fecaca}
+.ph-box.net.neg b{color:var(--red)}
+.ph-box.extra{background:linear-gradient(135deg,#fefce8,#fef9c3);border-color:#fde047}
+.ph-box.extra b{color:#a16207}
+[data-theme="dark"] .ph-box{background:var(--card);border-color:var(--border)}
+[data-theme="dark"] .ph-box.rev{background:linear-gradient(135deg,#172554,#1e293b);border-color:#1e40af}
+[data-theme="dark"] .ph-box.rev b{color:#93c5fd}
+[data-theme="dark"] .ph-box.cost{background:linear-gradient(135deg,#7f1d1d,#1e293b);border-color:#991b1b}
+[data-theme="dark"] .ph-box.cost b{color:#fca5a5}
+[data-theme="dark"] .ph-box.gross,[data-theme="dark"] .ph-box.net{background:linear-gradient(135deg,#052e16,#1e293b);border-color:#166534}
+[data-theme="dark"] .ph-box.gross b,[data-theme="dark"] .ph-box.net b{color:#86efac}
+[data-theme="dark"] .ph-box.gross.neg,[data-theme="dark"] .ph-box.net.neg{background:linear-gradient(135deg,#7f1d1d,#1e293b);border-color:#991b1b}
+[data-theme="dark"] .ph-box.gross.neg b,[data-theme="dark"] .ph-box.net.neg b{color:#fca5a5}
+[data-theme="dark"] .ph-box.extra{background:linear-gradient(135deg,#3f2d0a,#1e293b);border-color:#78350f}
+[data-theme="dark"] .ph-box.extra b{color:#fbbf24}
+.profit-sources-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.ps-tile{background:var(--soft);border:1px solid var(--border);border-radius:11px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+[data-theme="dark"] .ps-tile{background:#0f172a;border-color:#334155}
+.ps-tile .ps-head{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;font-weight:800;color:var(--muted)}
+.ps-tile .ps-val{font-size:1rem;font-weight:900;direction:ltr;color:var(--primary)}
+[data-theme="dark"] .ps-tile .ps-val{color:#93c5fd}
+.ps-tile .ps-sub{font-size:.7rem;color:var(--muted);font-weight:700}
+.all-projects-table tr.current-proj{background:#f0fdf4!important;font-weight:800}
+[data-theme="dark"] .all-projects-table tr.current-proj{background:#052e16!important}
 
 </style>
 </head>
@@ -772,7 +860,11 @@ body.readonly-mode [onclick*="pickRestore"]{opacity:.45;pointer-events:none}
     </section>
 
     <section class="card results" id="results-card" data-section="results">
-      <h2 onclick="toggleCollapse('results')"><span class="icon">📊</span> النتائج والحسابات <span class="collapse-icon">▼</span></h2>
+      <h2 onclick="toggleCollapse('results')">
+        <span class="icon">📊</span> النتائج والحسابات
+        <button type="button" class="btn-profits-open" onclick="event.stopPropagation();switchPage('profits')">🏆 الأرباح ←</button>
+        <span class="collapse-icon">▼</span>
+      </h2>
       <div class="card-body">
         <div class="chart-wrap" id="chart-wrap">
           <div class="donut-chart">
@@ -825,7 +917,7 @@ body.readonly-mode [onclick*="pickRestore"]{opacity:.45;pointer-events:none}
           <div class="kpi contract"><span>قيمة العقد</span><b id="r-contract">0</b></div>
           <div class="kpi received"><span>المستلم من العميل</span><b id="r-received">0</b></div>
           <div class="kpi" id="kpi-cash"><span>الرصيد النقدي</span><b id="r-cash">0</b></div>
-          <div class="kpi profit" id="kpi-profit"><span>صافي الربح</span><b id="r-profit">0</b></div>
+          <div class="kpi profit" id="kpi-profit" onclick="switchPage('profits')" style="cursor:pointer" title="اضغط لفتح صفحة الأرباح"><span>صافي الربح (التفاصيل ↗)</span><b id="r-profit">0</b></div>
           <div class="kpi" id="kpi-margin"><span>نسبة الربح</span><b id="r-margin">0%</b></div>
         </div>
 
@@ -859,14 +951,18 @@ body.readonly-mode [onclick*="pickRestore"]{opacity:.45;pointer-events:none}
   <div class="page" id="page-budget" style="display:none">
     <section class="card budget-card">
       <h2><span class="icon">💰</span> ملخص الميزانية والشركاء</h2>
-      <p class="hint partner-hint">💡 عند الربط بقيمة العقد: إجمالي الميزانية = قيمة العقد، ومدفوعات الشركاء تُضاف كتمويل للمشروع في الرصيد النقدي.</p>
+      <p class="hint partner-hint">💡 عند الربط بقيمة العقد: إجمالي الميزانية = قيمة العقد، ومدفوعات الشركاء تُضاف كتمويل للمشروع في الرصيد النقدي. (تم نقل الأرباح والمسحوبات والتصفية إلى صفحة <b>الأرباح الشاملة</b>).</p>
 
-      <div class="toggle-wrap purple" id="budget-link-toggle" onclick="toggleBudgetLink()" style="margin-bottom:14px;margin-inline-start:0;display:inline-flex">
-        <div class="toggle-switch"></div>
-        <span id="budget-link-label">غير مرتبط بالعقد</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
+        <div class="toggle-wrap purple" id="budget-link-toggle" onclick="toggleBudgetLink()" style="margin-inline-start:0;display:inline-flex">
+          <div class="toggle-switch"></div>
+          <span id="budget-link-label">غير مرتبط بالعقد</span>
+        </div>
+        <button class="btn-budget-mini" onclick="shareBudgetSummary()">📤 مشاركة كشف الميزانية</button>
+        <button class="btn-profits-open" onclick="switchPage('profits')">🏆 الأرباح وتصفية الشركاء ←</button>
       </div>
 
-      <div class="budget-summary">
+      <div class="budget-summary" style="grid-template-columns:repeat(3,1fr)">
         <div class="bs-item total"><span>💵 إجمالي الأنصبة</span><b id="bs-total-share">0</b></div>
         <div class="bs-item paid"><span>✅ إجمالي المدفوع</span><b id="bs-total-paid">0</b></div>
         <div class="bs-item remain" id="bs-remain-box"><span>⏳ إجمالي المتبقي</span><b id="bs-total-remain">0</b></div>
@@ -877,12 +973,14 @@ body.readonly-mode [onclick*="pickRestore"]{opacity:.45;pointer-events:none}
         <div class="budget-total-row">
           <input type="number" id="budget-total-input" min="0" step="any" placeholder="0" oninput="onBudgetTotalChange(this.value)">
           <button class="btn-budget-action" onclick="distributeEqually()">📊 توزيع متساوي</button>
+          <button class="btn-budget-action" style="background:linear-gradient(135deg,#0ea5e9,#0284c7)" onclick="distributeByPaid()">⚖️ توزيع حسب المدفوع</button>
         </div>
       </div>
 
       <div class="budget-warning" id="budget-total-warning" style="display:none"></div>
 
       <div class="budget-actions-bar">
+        <button class="btn-budget-mini" onclick="markAllPaid()">✅ تسديد كل الأنصبة</button>
         <button class="btn-budget-mini" onclick="clearAllShares()">🧹 مسح كل الأنصبة</button>
         <button class="btn-budget-mini" onclick="clearAllPaid()">🧹 مسح كل المدفوعات</button>
         <button class="btn-budget-mini danger" onclick="clearAllBudget()">🗑️ حذف كل الأفراد</button>
@@ -890,11 +988,11 @@ body.readonly-mode [onclick*="pickRestore"]{opacity:.45;pointer-events:none}
     </section>
 
     <section class="card budget-card">
-      <h2><span class="icon">👥</span> أنصبة الأفراد</h2>
+      <h2><span class="icon">👥</span> أنصبة الأفراد والمدفوعات</h2>
       <div class="card-body">
-        <p class="hint">💡 <b>النصيب</b> = المبلغ المطلوب من الشخص | <b>دفع</b> = اللي دفعه فعلاً | <b>المتبقي</b> = النصيب − دفع</p>
+        <p class="hint">💡 <b>المتبقي</b> = النصيب − دفع</p>
         <div class="tbl-wrap">
-          <table style="min-width:760px">
+          <table style="min-width:740px">
             <thead>
               <tr>
                 <th>#</th><th>الاسم</th><th>النصيب</th><th>دفع</th><th>المتبقي</th><th>ملاحظات</th><th></th>
@@ -905,14 +1003,184 @@ body.readonly-mode [onclick*="pickRestore"]{opacity:.45;pointer-events:none}
         </div>
         <button class="add-row" onclick="addBudgetRow()">+ إضافة شخص</button>
 
-        <div class="budget-totals-row">
+        <div class="budget-totals-row" style="grid-template-columns:repeat(3,1fr)">
           <div class="btr-item"><span>إجمالي الأنصبة</span><b id="budget-total-share">0</b></div>
           <div class="btr-item"><span>إجمالي المدفوع</span><b id="budget-total-paid">0</b></div>
           <div class="btr-item"><span>إجمالي المتبقي</span><b id="budget-total-remain">0</b></div>
         </div>
+
+        <div class="partner-dist-list" id="partner-dist-list"></div>
       </div>
     </section>
   </div>
+
+  <div class="page" id="page-profits" style="display:none">
+    <div class="subpage-bar">
+      <button type="button" class="btn-back-subpage" onclick="goBackFromProfits()">→ رجوع</button>
+      <div class="subpage-title">🏆 الأرباح</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn-budget-mini" onclick="shareProfitsSummary()">📤 مشاركة</button>
+        <button type="button" class="btn-budget-mini" onclick="printPage()">🖨️ طباعة</button>
+      </div>
+    </div>
+
+    <section class="card profits-card">
+      <h2><span class="icon">🏆</span> ملخص الأرباح وتوزيعها</h2>
+      <p class="hint" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:8px 12px;color:#15803d">💡 يجمع هذا التقرير بين <b>ربح المقاولة الأساسي</b> + <b>الأرباح / الإيرادات الإضافية</b> − <b>المصروفات الإدارية والخصومات</b> للوصول إلى <b>صافي الربح النهائي</b> وتوزيعه على الشركاء.</p>
+
+      <div class="profits-hero">
+        <div class="ph-box rev">
+          <span>📄 إجمالي الإيرادات</span>
+          <b id="pr-total-rev">0</b>
+          <small id="pr-rev-sub">العقد + إيرادات إضافية</small>
+        </div>
+        <div class="ph-box cost">
+          <span>💸 إجمالي التكاليف والخصومات</span>
+          <b id="pr-total-cost">0</b>
+          <small id="pr-cost-sub">تكاليف التنفيذ + خصومات</small>
+        </div>
+        <div class="ph-box gross" id="pr-base-box">
+          <span>🏗️ ربح المقاولة الأساسي</span>
+          <b id="pr-base-profit">0</b>
+          <small id="pr-base-margin">هامش: 0%</small>
+        </div>
+        <div class="ph-box extra">
+          <span>✨ صافي البنود الإضافية</span>
+          <b id="pr-extra-net">0</b>
+          <small id="pr-extra-sub">إضافات − خصومات</small>
+        </div>
+        <div class="ph-box net" id="pr-final-box">
+          <span>🏆 صافي الربح النهائي الشامل</span>
+          <b id="pr-final-profit">0</b>
+          <small id="pr-final-margin">الهامش الشامل: 0%</small>
+        </div>
+      </div>
+
+      <div class="profit-sources-grid">
+        <div class="ps-tile">
+          <div class="ps-head"><span>🧱 ربح بنود الخرسانة</span><b id="pr-conc-margin">0%</b></div>
+          <div class="ps-val" id="pr-conc-net">0</div>
+          <div class="ps-sub" id="pr-conc-sub">القيمة: 0 − الصنايعية: 0</div>
+        </div>
+        <div class="ps-tile">
+          <div class="ps-head"><span>📦 ربح باقي بنود العقد</span><b id="pr-other-margin">0%</b></div>
+          <div class="ps-val" id="pr-other-net">0</div>
+          <div class="ps-sub" id="pr-other-sub">فرق العقد عن الخرسانة والمواد</div>
+        </div>
+        <div class="ps-tile">
+          <div class="ps-head"><span>💵 الربح المحقّق نقدياً (الكاش)</span><b id="pr-cash-status">متوازن</b></div>
+          <div class="ps-val" id="pr-realized-cash">0</div>
+          <div class="ps-sub" id="pr-cash-sub">المحصّل الفعلي − المدفوع الفعلي</div>
+        </div>
+        <div class="ps-tile">
+          <div class="ps-head"><span>⏳ أرباح تحت التحصيل</span><b id="pr-uncollected-pct">0%</b></div>
+          <div class="ps-val" id="pr-uncollected">0</div>
+          <div class="ps-sub">متبقي عند العميل من قيمة العقد</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div>
+          <div class="progress-label"><span>🏆 نسبة صافي الربح الشامل من إجمالي الإيرادات</span><b id="pr-pb-margin-label">0%</b></div>
+          <div class="progress-track"><div class="progress-fill green" id="pr-pb-margin" style="width:0%"></div></div>
+        </div>
+        <div>
+          <div class="progress-label"><span>💸 نسبة التكاليف والخصومات من الإيرادات</span><b id="pr-pb-cost-label">0%</b></div>
+          <div class="progress-track"><div class="progress-fill warn" id="pr-pb-cost" style="width:0%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card profits-card">
+      <h2><span class="icon">➕</span> أرباح وإيرادات إضافية (خارج العقد الأساسي)</h2>
+      <div class="card-body">
+        <p class="hint">💡 مثل: أعمال إضافية، بيع هالك أو خشب مستعمل، فروق أسعار، أو أي إيراد إضافي للمشروع.</p>
+        <div class="tbl-wrap"><table style="min-width:640px">
+          <thead><tr><th>#</th><th>البيان</th><th>التاريخ</th><th>المبلغ</th><th>ملاحظات</th><th></th></tr></thead>
+          <tbody id="extraProfits-body"></tbody>
+        </table></div>
+        <button class="add-row" style="border-color:#86efac;color:var(--green)" onclick="addRow('extraProfits')">+ إضافة ربح / إيراد إضافي</button>
+        <div class="subtotal green"><span>إجمالي الأرباح والإيرادات الإضافية</span><b id="extraProfits-total">0</b></div>
+      </div>
+    </section>
+
+    <section class="card" style="border:1.5px solid #fecaca">
+      <h2 style="color:var(--red)"><span class="icon">➖</span> مصروفات إدارية وخصومات من الربح</h2>
+      <div class="card-body">
+        <p class="hint">💡 مثل: مصروفات إدارية، إكراميات، غرامات، ضرائب، أو أي خصم يُطرح من صافي الربح.</p>
+        <div class="tbl-wrap"><table style="min-width:640px">
+          <thead><tr style="background:var(--red)"><th style="background:var(--red)">#</th><th style="background:var(--red)">البيان</th><th style="background:var(--red)">التاريخ</th><th style="background:var(--red)">المبلغ</th><th style="background:var(--red)">ملاحظات</th><th style="background:var(--red)"></th></tr></thead>
+          <tbody id="profitDeductions-body"></tbody>
+        </table></div>
+        <button class="add-row" style="border-color:#fecaca;color:var(--red)" onclick="addRow('profitDeductions')">+ إضافة مصروف / خصم من الربح</button>
+        <div class="subtotal" style="background:linear-gradient(90deg,#fef2f2,#fff1f2);border-color:#fecaca;color:var(--red)"><span>إجمالي المصروفات الإدارية والخصومات</span><b id="profitDeductions-total">0</b></div>
+      </div>
+    </section>
+
+    <section class="card profits-card">
+      <h2><span class="icon">🧾</span> قائمة الدخل التفصيلية وتوزيع الأرباح</h2>
+      <div class="card-body">
+        <div class="breakdown">
+          <div class="brow"><span>📄 قيمة العقد الأساسي</span><b id="pr-bd-contract">0</b></div>
+          <div class="brow"><span>➕ الأرباح والإيرادات الإضافية</span><b id="pr-bd-extra" style="color:var(--green)">0</b></div>
+          <div class="brow" style="background:#eff6ff"><span style="color:var(--primary-2);font-weight:800">= إجمالي الإيرادات الشاملة</span><b id="pr-bd-total-rev" style="color:var(--primary-2)">0</b></div>
+          <div class="brow"><span>🔩 المسامير والشامبر والبسكوت</span><b id="pr-bd-misc">0</b></div>
+          <div class="brow"><span>🧱 الصنايعية (الخرسانة)</span><b id="pr-bd-concrete">0</b></div>
+          <div class="brow"><span>🚚 مصروفات النقل والمعدات</span><b id="pr-bd-transport">0</b></div>
+          <div class="brow" id="pr-bd-wood-row"><span>🪵 تكلفة الخشب <span class="note-small" id="pr-bd-wood-note"></span></span><b id="pr-bd-wood">0</b></div>
+          <div class="brow"><span>➖ مصروفات إدارية وخصومات</span><b id="pr-bd-deductions" style="color:var(--red)">0</b></div>
+          <div class="brow total"><span>= إجمالي التكاليف والخصومات الشاملة</span><b id="pr-bd-total-cost">0</b></div>
+          <div class="brow" style="background:linear-gradient(90deg,#ecfdf5,#d1fae5);border:1.5px solid #6ee7b7;margin-top:6px;padding:12px">
+            <span style="color:#047857;font-weight:900;font-size:.95rem">🏆 صافي الربح النهائي الشامل</span>
+            <b id="pr-bd-final-profit" style="color:#047857;font-size:1.12rem">0</b>
+          </div>
+        </div>
+
+        <div class="section-title purple" style="margin-top:16px">👥 توزيع صافي الربح الشامل على الشركاء والمسحوبات والتصفية النهائية</div>
+        <p class="hint" style="margin-top:6px">💡 <b>نصيب الربح</b> = حسب نسبة نصيب كل شريك | <b>مسحوبات</b> = ما استلمه الشريك من أرباحه | <b>التصفية النهائية</b> = نصيب الربح − المسحوبات (الموجب <b>له</b>، السالب <b>عليه</b>)</p>
+        <div class="tbl-wrap" style="margin-top:8px">
+          <table style="min-width:760px">
+            <thead>
+              <tr>
+                <th>#</th><th>اسم الشريك</th><th>نسبة المساهمة</th><th>نصيب الربح</th><th>مسحوبات</th><th>التصفية النهائية</th>
+              </tr>
+            </thead>
+            <tbody id="profits-partners-body"></tbody>
+          </table>
+        </div>
+        <div class="budget-kpi-grid">
+          <div class="stat-tile"><span>🏆 إجمالي الأرباح الموزعة</span><b id="profits-total-distributed">0</b></div>
+          <div class="stat-tile"><span>💸 إجمالي مسحوبات الشركاء</span><b id="profits-total-withdrawn">0</b></div>
+          <div class="stat-tile"><span>🏦 متبقي أرباح غير مسحوبة</span><b id="profits-undrawn-profit">0</b></div>
+          <div class="stat-tile"><span>📈 متوسط عائد الشريك (ROI)</span><b id="profits-avg-roi">0%</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card profits-card">
+      <h2><span class="icon">🏢</span> ملخص أرباح جميع المشاريع المسجلة</h2>
+      <div class="card-body">
+        <p class="hint">💡 نظرة شاملة على أداء وأرباح كل مشاريعك المسجلة في الحساب.</p>
+        <div class="tbl-wrap">
+          <table class="all-projects-table" style="min-width:720px">
+            <thead>
+              <tr>
+                <th>#</th><th>اسم المشروع</th><th>الحالة</th><th>إجمالي الإيرادات</th><th>إجمالي التكاليف</th><th>صافي الربح الشامل</th><th>نسبة الربح</th>
+              </tr>
+            </thead>
+            <tbody id="all-projects-profits-body"></tbody>
+          </table>
+        </div>
+        <div class="budget-totals-row" style="margin-top:12px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#6ee7b7">
+          <div class="btr-item"><span style="color:#065f46">عدد المشاريع</span><b id="ap-count" style="color:#047857">0</b></div>
+          <div class="btr-item"><span style="color:#065f46">إجمالي إيرادات المشاريع</span><b id="ap-total-rev" style="color:#047857">0</b></div>
+          <div class="btr-item"><span style="color:#065f46">إجمالي تكاليف المشاريع</span><b id="ap-total-cost" style="color:var(--red)">0</b></div>
+          <div class="btr-item"><span style="color:#065f46">إجمالي أرباح كل المشاريع</span><b id="ap-total-profit" style="color:#047857">0</b></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
 </div>
 
 <div class="sticky-summary" id="sticky-summary">
@@ -994,7 +1262,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const COLLAPSE_KEY = 'calc-collapse';
 const PAGE_KEY = 'calc-active-page';
-const SECTIONS = ['wood','misc','concrete','transport','received','payments','budget'];
+const SECTIONS = ['wood','misc','concrete','transport','received','payments','budget','extraProfits','profitDeductions'];
 const STATUSES = { active:{label:'نشط',cls:'active'}, completed:{label:'منتهي',cls:'completed'}, paused:{label:'موقوف',cls:'paused'} };
 const COLORS = { misc:'#8b5cf6', concrete:'#0ea5e9', transport:'#10b981', wood:'#f59e0b' };
 
@@ -1006,6 +1274,7 @@ let currentUser = null;
 let currentProject = null;
 let allProjects = [];
 let currentPage = 'calculator';
+let previousMainPage = 'calculator';
 let saveTimeout = null;
 let isRegistering = false;
 let authMode = 'login';
@@ -1129,7 +1398,7 @@ function migrateProject(p){
   if(p.project.includeWoodInCosts === undefined) p.project.includeWoodInCosts = false;
   if(p.project.woodPaid === undefined) p.project.woodPaid = 0;
   if(!p.sections) p.sections = {};
-  ['wood','misc','concrete','transport','received','payments','budget'].forEach(k => {
+  ['wood','misc','concrete','transport','received','payments','budget','extraProfits','profitDeductions'].forEach(k => {
     if(!Array.isArray(p.sections[k])) p.sections[k] = [];
   });
 }
@@ -1204,7 +1473,7 @@ function createDefaultProject(){
   return {
     id: 'p_' + Date.now() + Math.random().toString(36).slice(2,6), status: 'active',
     project: { name:'مشروع جديد', client:'', date: today, currency:'ج.م', contract:0, includeWoodInCosts:false, woodPaid:0, notes:'', budgetTotal:0, linkBudgetToContract:false },
-    sections: { wood:[], misc:[], concrete:[], transport:[], received:[], payments:[], budget:[] }
+    sections: { wood:[], misc:[], concrete:[], transport:[], received:[], payments:[], budget:[], extraProfits:[], profitDeductions:[] }
   };
 }
 
@@ -1258,13 +1527,22 @@ function fixUid(){
 
 /* ============ PAGE ============ */
 function switchPage(page){
+  if(page === 'profits' && currentPage !== 'profits'){
+    previousMainPage = currentPage || 'calculator';
+  } else if(page === 'calculator' || page === 'budget'){
+    previousMainPage = page;
+  }
   currentPage = page;
   document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
   const target = $('page-' + page);
   if(target) target.style.display = '';
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.page === page));
   try{ localStorage.setItem(PAGE_KEY, page); }catch(e){}
+  if(page === 'profits') window.scrollTo({ top: 0, behavior: 'smooth' });
   setTimeout(updateStickyVisibility, 100);
+}
+function goBackFromProfits(){
+  switchPage(previousMainPage || 'calculator');
 }
 function updateStickyVisibility(){
   const sticky = $('sticky-summary');
@@ -1297,7 +1575,7 @@ function applyReadOnlyMode(){
   const banner = $('readonly-banner');
   if(banner) banner.style.display = editable ? 'none' : 'flex';
 
-  document.querySelectorAll('#page-calculator input, #page-calculator textarea, #page-calculator select, #page-budget input, #page-budget textarea, #page-budget select').forEach(el => {
+  document.querySelectorAll('#page-calculator input, #page-calculator textarea, #page-calculator select, #page-budget input, #page-budget textarea, #page-budget select, #page-profits input, #page-profits textarea, #page-profits select').forEach(el => {
     if(el.id === 'search-input') return;
     el.disabled = !editable;
   });
@@ -1335,7 +1613,7 @@ function renderSection(key){
     tbody.innerHTML = `<tr><td colspan="10"><div class="empty-state">لا توجد بنود بعد -- اضغط "+ إضافة" تحت</div></td></tr>`;
     return;
   }
-  if(key === 'payments' || key === 'received'){
+  if(key === 'payments' || key === 'received' || key === 'extraProfits' || key === 'profitDeductions'){
     tbody.innerHTML = rows.map((r,i)=>`
       <tr data-idx="${i}" data-key="${key}">
         <td><span class="row-num">${i+1}</span></td>
@@ -1382,6 +1660,25 @@ function renderSection(key){
   }
 }
 
+function calcPartnerRowStats(r, rows, totalShare, projectProfit){
+  const share = num(r.share);
+  const paid = num(r.paid);
+  const withdrawn = num(r.withdrawn);
+  const remain = share - paid;
+  const pct = totalShare > 0 ? (share / totalShare) * 100 : (rows.length > 0 ? 100 / rows.length : 0);
+  const profitShare = totalShare > 0 ? (share / totalShare) * projectProfit : (rows.length > 0 ? projectProfit / rows.length : 0);
+  // التصفية النهائية: نصيب الربح - المسحوبات
+  const settlement = profitShare - withdrawn;
+  return { share, paid, withdrawn, remain, pct, profitShare, settlement };
+}
+
+function formatSettlementBadge(val){
+  const rounded = Math.round((val + Number.EPSILON) * 100) / 100;
+  if(rounded > 0) return { cls: 'due-to', text: 'له ' + fmt(rounded) };
+  if(rounded < 0) return { cls: 'due-from', text: 'عليه ' + fmt(Math.abs(rounded)) };
+  return { cls: 'settled', text: 'خالص 0' };
+}
+
 function renderBudget(){
   const tbody = $('budget-body'); if(!tbody || !currentProject) return;
   const rows = currentProject.sections.budget || [];
@@ -1389,17 +1686,19 @@ function renderBudget(){
     tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state">لا يوجد أفراد — اضغط "+ إضافة شخص"</div></td></tr>`;
     return;
   }
+  const totalShare = rows.reduce((a,r)=>a+num(r.share),0);
+  const projectProfit = computeTotals().profit;
   tbody.innerHTML = rows.map((r,i) => {
-    const remain = num(r.share) - num(r.paid);
-    const color = remain > 0 ? 'var(--red)' : 'var(--green)';
+    const st = calcPartnerRowStats(r, rows, totalShare, projectProfit);
+    const color = st.remain > 0 ? 'var(--red)' : 'var(--green)';
     return `<tr data-idx="${i}" data-key="budget">
       <td><span class="row-num">${i+1}</span></td>
       <td><input data-field="name" value="${esc(r.name||'')}" placeholder="الاسم"></td>
       <td><input data-field="share" type="number" min="0" step="any" value="${r.share||''}" placeholder="0"></td>
       <td><input data-field="paid" type="number" min="0" step="any" value="${r.paid||''}" placeholder="0"></td>
-      <td class="row-net" style="color:${color}">${fmt(remain)}</td>
+      <td class="row-net" style="color:${color}">${fmt(st.remain)}</td>
       <td><input data-field="notes" value="${esc(r.notes||'')}" placeholder="…"></td>
-      <td><div class="row-actions"><button type="button" class="dup" data-dup="${i}">📋</button><button type="button" class="del" data-del="${i}">✕</button></div></td>
+      <td><div class="row-actions"><button type="button" class="btn-settle-mini" onclick="settleSinglePartner(${i})" title="تسديد المتبقي عليه">✓ سداد</button><button type="button" class="dup" data-dup="${i}">📋</button><button type="button" class="del" data-del="${i}">✕</button></div></td>
     </tr>`;
   }).join('');
 }
@@ -1443,17 +1742,24 @@ function computeTotals(){
   const payments = manualPayments + autoWoodPaid;
   const costs = misc + concreteLabor + transport + (includeWood ? wood : 0);
   const contract = num(currentProject.project.contract);
-  const profit = contract - costs;
-  const margin = contract > 0 ? (profit/contract)*100 : 0;
+  const baseProfit = contract - costs;
+  const baseMargin = contract > 0 ? (baseProfit/contract)*100 : 0;
+  const extraProfits = sum('extraProfits');
+  const profitDeductions = sum('profitDeductions');
+  const totalRevenue = contract + extraProfits;
+  const totalComprehensiveCost = costs + profitDeductions;
+  const profit = totalRevenue - totalComprehensiveCost;
+  const margin = totalRevenue > 0 ? (profit/totalRevenue)*100 : 0;
   const remain = costs - payments;
 
   const budgetRows = currentProject.sections.budget || [];
   const partnerShare = budgetRows.reduce((a,r) => a + num(r.share), 0);
   const partnerPaid = budgetRows.reduce((a,r) => a + num(r.paid), 0);
+  const partnerWithdrawn = budgetRows.reduce((a,r) => a + num(r.withdrawn), 0);
   const partnerRemain = partnerShare - partnerPaid;
 
-  const cash = received + partnerPaid - payments;
-  return {wood, woodPaid, woodRemaining, misc, concreteLabor, transport, payments, manualPayments, autoWoodPaid, received, costs, contract, profit, margin, remain, cash, includeWood, partnerShare, partnerPaid, partnerRemain, budgetRows};
+  const cash = received + extraProfits + partnerPaid - payments - profitDeductions - partnerWithdrawn;
+  return {wood, woodPaid, woodRemaining, misc, concreteLabor, transport, payments, manualPayments, autoWoodPaid, received, costs, contract, baseProfit, baseMargin, extraProfits, profitDeductions, totalRevenue, totalComprehensiveCost, profit, margin, remain, cash, includeWood, partnerShare, partnerPaid, partnerWithdrawn, partnerRemain, budgetRows};
 }
 
 function updateTotals(){
@@ -1545,6 +1851,8 @@ function updateTotals(){
   updateChart(t);
   updateAlerts(t);
   updateStickyVisibility();
+  updateBudgetTotals();
+  updateProfitsPage();
 }
 
 function updateChart(t){
@@ -1615,7 +1923,7 @@ function addBudgetRow(){
   if(!canCurrentUserEdit()) return toast('حسابك للقراءة فقط ولا يملك صلاحية التعديل', 'err');
   if(!currentProject) return;
   pushUndo();
-  currentProject.sections.budget.push({ id: uid++, name:'', share:0, paid:0, notes:'' });
+  currentProject.sections.budget.push({ id: uid++, name:'', share:0, paid:0, withdrawn:0, notes:'' });
   renderBudget();
   updateBudgetTotals();
   saveStorage();
@@ -1659,7 +1967,7 @@ document.addEventListener('input', e => {
     input.classList.toggle('invalid', invalid);
     if(result){ result.classList.toggle('invalid', invalid); result.textContent = invalid ? '⚠ غير صالحة' : '= ' + fmt(row.labor); }
   } else {
-    row[field] = ['qty','price','labor','share','paid'].includes(field) ? num(input.value) : input.value;
+    row[field] = ['qty','price','labor','share','paid','withdrawn'].includes(field) ? num(input.value) : input.value;
   }
 
   if(key === 'budget') {
@@ -1671,7 +1979,7 @@ document.addEventListener('input', e => {
     const cells = tr.querySelectorAll('.row-total, .row-net');
     if(cells[0]) cells[0].textContent = fmt(concreteRowValue(row));
     if(cells[1]) { const net = concreteRowNet(row); cells[1].textContent = fmt(net); cells[1].style.color = net >= 0 ? 'var(--green)' : 'var(--red)'; }
-  } else if(key !== 'payments' && key !== 'received') {
+  } else if(key !== 'payments' && key !== 'received' && key !== 'extraProfits' && key !== 'profitDeductions') {
     const totalCell = tr.querySelector('.row-total');
     if(totalCell) totalCell.textContent = fmt(rowTotal(row));
   }
@@ -1869,18 +2177,360 @@ function clearAllBudget(){
   toast('تم الحذف');
 }
 
+function distributeByPaid(){
+  if(!canCurrentUserEdit()) return toast('حسابك للقراءة فقط ولا يملك صلاحية التعديل', 'err');
+  const rows = currentProject.sections.budget || [];
+  if(rows.length === 0) return toast('أضف أفراد أولاً', 'err');
+  const totalPaid = rows.reduce((a,r)=>a+num(r.paid),0);
+  if(totalPaid <= 0) return toast('أدخل المبالغ المدفوعة أولاً', 'err');
+  pushUndo();
+  rows.forEach(r => r.share = num(r.paid));
+  currentProject.project.budgetTotal = totalPaid;
+  if(!currentProject.project.linkBudgetToContract && $('budget-total-input')) $('budget-total-input').value = totalPaid;
+  renderBudget();
+  updateBudgetTotals();
+  saveStorage();
+  toast('تم ضبط الأنصبة حسب المدفوع الفعلي', 'ok');
+}
+
+function markAllPaid(){
+  if(!canCurrentUserEdit()) return toast('حسابك للقراءة فقط ولا يملك صلاحية التعديل', 'err');
+  const rows = currentProject.sections.budget || [];
+  if(rows.length === 0) return toast('أضف أفراد أولاً', 'err');
+  pushUndo();
+  rows.forEach(r => r.paid = num(r.share));
+  renderBudget();
+  updateTotals();
+  updateBudgetTotals();
+  saveStorage();
+  toast('تم تسجيل سداد كامل الأنصبة', 'ok');
+}
+
+function settleSinglePartner(idx){
+  if(!canCurrentUserEdit()) return toast('حسابك للقراءة فقط ولا يملك صلاحية التعديل', 'err');
+  const r = currentProject?.sections?.budget?.[idx];
+  if(!r) return;
+  pushUndo();
+  r.paid = num(r.share);
+  renderBudget();
+  updateTotals();
+  updateBudgetTotals();
+  saveStorage();
+  toast('تم تسديد نصيب ' + (r.name || 'الفرد'), 'ok');
+}
+
+async function shareBudgetSummary(){
+  if(!currentProject) return toast('لا يوجد مشروع', 'err');
+  const rows = currentProject.sections.budget || [];
+  if(rows.length === 0) return toast('لا يوجد أفراد في الميزانية', 'err');
+  const t = computeTotals();
+  const totalShare = rows.reduce((a,r)=>a+num(r.share),0);
+  const lines = [
+    `💰 كشف ميزانية الشركاء — ${currentProject.project?.name || 'المشروع'}`,
+    `💵 إجمالي الأنصبة: ${money(totalShare)} | ✅ المدفوع: ${money(t.partnerPaid)} | ⏳ المتبقي: ${money(t.partnerRemain)}`,
+    `───────────────`
+  ];
+  rows.forEach((r, i) => {
+    const share = num(r.share), paid = num(r.paid), remain = share - paid;
+    lines.push(`${i+1}. ${r.name || 'فرد '+(i+1)}: النصيب ${fmt(share)} | دفع ${fmt(paid)} | المتبقي ${fmt(remain)}`);
+  });
+  const text = lines.join('\n');
+  try{
+    if(navigator.share) await navigator.share({ title: 'كشف ميزانية الشركاء', text });
+    else if(navigator.clipboard?.writeText){ await navigator.clipboard.writeText(text); toast('تم نسخ كشف الميزانية للحافظة', 'ok'); }
+    else downloadBlob(text, 'text/plain;charset=utf-8', 'كشف_الميزانية.txt');
+  }catch(e){ if(e.name !== 'AbortError') toast('تعذرت المشاركة', 'err'); }
+}
+
 function updateBudgetTotals(){
   if(!currentProject) return;
   const rows = currentProject.sections.budget || [];
   const totalShare = rows.reduce((a,r)=>a+num(r.share),0);
   const totalPaid = rows.reduce((a,r)=>a+num(r.paid),0);
   const totalRemain = totalShare - totalPaid;
+
   $('bs-total-share').textContent = money(totalShare);
   $('budget-total-share').textContent = money(totalShare);
   $('bs-total-paid').textContent = money(totalPaid);
   $('budget-total-paid').textContent = money(totalPaid);
   $('bs-total-remain').textContent = money(totalRemain);
   $('budget-total-remain').textContent = money(totalRemain);
+  if($('bs-remain-box')) $('bs-remain-box').classList.toggle('neg', totalRemain > 0);
+
+  // Target vs Allocated warning indicator
+  const warnBox = $('budget-total-warning');
+  const targetBudget = currentProject.project.linkBudgetToContract ? num(currentProject.project.contract) : num(currentProject.project.budgetTotal);
+  if(warnBox){
+    if(targetBudget > 0){
+      const diff = targetBudget - totalShare;
+      warnBox.style.display = 'flex';
+      if(Math.abs(diff) < 0.01){
+        warnBox.className = 'budget-warning ok';
+        warnBox.textContent = '✅ إجمالي الأنصبة مطابق تماماً لإجمالي الميزانية المستهدفة (' + money(targetBudget) + ')';
+      } else if(diff > 0){
+        warnBox.className = 'budget-warning';
+        warnBox.textContent = '⚠️ متبقي من الميزانية المستهدفة لم يُوزّع بعد: ' + money(diff);
+      } else {
+        warnBox.className = 'budget-warning over';
+        warnBox.textContent = '🚨 إجمالي الأنصبة يتجاوز الميزانية المستهدفة بمقدار: ' + money(Math.abs(diff));
+      }
+    } else {
+      warnBox.style.display = 'none';
+    }
+  }
+
+  // Visual progress bars per partner (share payment only)
+  const distList = $('partner-dist-list');
+  if(distList){
+    if(rows.length === 0){
+      distList.innerHTML = '';
+    } else {
+      distList.innerHTML = rows.map((r, i) => {
+        const share = num(r.share);
+        const paid = num(r.paid);
+        const remain = share - paid;
+        const paidPct = share > 0 ? Math.min(100, (paid / share) * 100) : (paid > 0 ? 100 : 0);
+        return `<div class="pdist-item">
+          <div class="pdist-top">
+            <span>👤 ${esc(r.name || 'فرد ' + (i+1))}</span>
+            <span style="display:flex;gap:10px;align-items:center">
+              <small style="color:var(--muted)">سداد الحصة: ${fmt(paidPct)}%</small>
+              <small style="font-weight:800;color:${remain>0?'var(--red)':'var(--green)'}">المتبقي: ${fmt(remain)}</small>
+            </span>
+          </div>
+          <div class="pdist-track"><div class="pdist-fill" style="width:${paidPct}%"></div></div>
+        </div>`;
+      }).join('');
+    }
+  }
+}
+
+
+function calcProjectComprehensiveStats(p){
+  const s = p?.sections || {};
+  const pr = p?.project || {};
+  const rowSum = k => (s[k] || []).reduce((a,r)=>a+(num(r.qty)*num(r.price)),0);
+  const wood = rowSum('wood');
+  const misc = rowSum('misc');
+  const transport = rowSum('transport');
+  const concreteLabor = (s.concrete || []).reduce((a,r)=>a+num(r.labor),0);
+  const includeWood = !!pr.includeWoodInCosts;
+  const costs = misc + concreteLabor + transport + (includeWood ? wood : 0);
+  const contract = num(pr.contract);
+  const extraProfits = rowSum('extraProfits');
+  const profitDeductions = rowSum('profitDeductions');
+  const totalRevenue = contract + extraProfits;
+  const totalComprehensiveCost = costs + profitDeductions;
+  const finalProfit = totalRevenue - totalComprehensiveCost;
+  const margin = totalRevenue > 0 ? (finalProfit / totalRevenue) * 100 : 0;
+  return { contract, costs, extraProfits, profitDeductions, totalRevenue, totalComprehensiveCost, finalProfit, margin };
+}
+
+function updateProfitsPage(){
+  if(!currentProject) return;
+  const t = computeTotals();
+  const cLabor = sumConcreteLabor(), cValue = sumConcreteValue(), cNet = sumConcreteNet();
+  const cMargin = cValue > 0 ? (cNet / cValue) * 100 : 0;
+
+  if($('extraProfits-total')) $('extraProfits-total').textContent = money(t.extraProfits);
+  if($('profitDeductions-total')) $('profitDeductions-total').textContent = money(t.profitDeductions);
+
+  if($('pr-total-rev')) $('pr-total-rev').textContent = money(t.totalRevenue);
+  if($('pr-rev-sub')) $('pr-rev-sub').textContent = `العقد: ${fmt(t.contract)} + إضافي: ${fmt(t.extraProfits)}`;
+
+  if($('pr-total-cost')) $('pr-total-cost').textContent = money(t.totalComprehensiveCost);
+  if($('pr-cost-sub')) $('pr-cost-sub').textContent = `تنفيذ: ${fmt(t.costs)} + خصومات: ${fmt(t.profitDeductions)}`;
+
+  if($('pr-base-profit')) $('pr-base-profit').textContent = money(t.baseProfit);
+  if($('pr-base-margin')) $('pr-base-margin').textContent = 'هامش المقاولة: ' + fmt(t.baseMargin) + '%';
+  if($('pr-base-box')) $('pr-base-box').classList.toggle('neg', t.baseProfit < 0);
+
+  const extraNet = t.extraProfits - t.profitDeductions;
+  if($('pr-extra-net')) $('pr-extra-net').textContent = money(extraNet);
+  if($('pr-extra-sub')) $('pr-extra-sub').textContent = `إضافات: ${fmt(t.extraProfits)} − خصومات: ${fmt(t.profitDeductions)}`;
+
+  if($('pr-final-profit')) $('pr-final-profit').textContent = money(t.profit);
+  if($('pr-final-margin')) $('pr-final-margin').textContent = 'الهامش الشامل: ' + fmt(t.margin) + '%';
+  if($('pr-final-box')) $('pr-final-box').classList.toggle('neg', t.profit < 0);
+
+  // Source breakdown tiles
+  if($('pr-conc-net')){
+    $('pr-conc-net').textContent = money(cNet);
+    $('pr-conc-net').style.color = cNet >= 0 ? 'var(--green)' : 'var(--red)';
+  }
+  if($('pr-conc-margin')) $('pr-conc-margin').textContent = fmt(cMargin) + '%';
+  if($('pr-conc-sub')) $('pr-conc-sub').textContent = `القيمة: ${fmt(cValue)} − الصنايعية: ${fmt(cLabor)}`;
+
+  const otherRev = t.contract - cValue;
+  const otherCost = t.misc + t.transport + (t.includeWood ? t.wood : 0);
+  const otherNet = otherRev - otherCost;
+  const otherMargin = otherRev > 0 ? (otherNet / otherRev) * 100 : 0;
+  if($('pr-other-net')){
+    $('pr-other-net').textContent = money(otherNet);
+    $('pr-other-net').style.color = otherNet >= 0 ? 'var(--green)' : 'var(--red)';
+  }
+  if($('pr-other-margin')) $('pr-other-margin').textContent = fmt(otherMargin) + '%';
+  if($('pr-other-sub')) $('pr-other-sub').textContent = `إيراد: ${fmt(otherRev)} − مواد ونقل: ${fmt(otherCost)}`;
+
+  const cashFlowNet = (t.received + t.extraProfits) - (t.payments + t.profitDeductions);
+  if($('pr-realized-cash')){
+    $('pr-realized-cash').textContent = money(cashFlowNet);
+    $('pr-realized-cash').style.color = cashFlowNet >= 0 ? 'var(--green)' : 'var(--red)';
+  }
+  if($('pr-cash-status')) $('pr-cash-status').textContent = cashFlowNet >= 0 ? 'فائض نقدي' : 'عجز نقدي';
+  if($('pr-cash-sub')) $('pr-cash-sub').textContent = `محصّل: ${fmt(t.received + t.extraProfits)} − مدفوع: ${fmt(t.payments + t.profitDeductions)}`;
+
+  const uncollected = Math.max(0, t.contract - t.received);
+  const uncollectedPct = t.contract > 0 ? (uncollected / t.contract) * 100 : 0;
+  if($('pr-uncollected')) $('pr-uncollected').textContent = money(uncollected);
+  if($('pr-uncollected-pct')) $('pr-uncollected-pct').textContent = fmt(uncollectedPct) + '%';
+
+  // Progress bars
+  const marginBarPct = t.totalRevenue > 0 ? Math.max(0, Math.min(100, (t.profit / t.totalRevenue) * 100)) : 0;
+  const costBarPct = t.totalRevenue > 0 ? Math.max(0, Math.min(100, (t.totalComprehensiveCost / t.totalRevenue) * 100)) : 0;
+  if($('pr-pb-margin')) $('pr-pb-margin').style.width = marginBarPct + '%';
+  if($('pr-pb-margin-label')) $('pr-pb-margin-label').textContent = fmt(t.margin) + '%';
+  if($('pr-pb-cost')) $('pr-pb-cost').style.width = costBarPct + '%';
+  if($('pr-pb-cost-label')) $('pr-pb-cost-label').textContent = fmt(costBarPct) + '%';
+
+  // Income statement breakdown
+  if($('pr-bd-contract')) $('pr-bd-contract').textContent = money(t.contract);
+  if($('pr-bd-extra')) $('pr-bd-extra').textContent = money(t.extraProfits);
+  if($('pr-bd-total-rev')) $('pr-bd-total-rev').textContent = money(t.totalRevenue);
+  if($('pr-bd-misc')) $('pr-bd-misc').textContent = money(t.misc);
+  if($('pr-bd-concrete')) $('pr-bd-concrete').textContent = money(t.concreteLabor);
+  if($('pr-bd-transport')) $('pr-bd-transport').textContent = money(t.transport);
+  if($('pr-bd-wood')) $('pr-bd-wood').textContent = money(t.includeWood ? t.wood : 0);
+  if($('pr-bd-wood-note')) $('pr-bd-wood-note').textContent = t.includeWood ? '(محتسب)' : `(منفصل: ${money(t.wood)})`;
+  if($('pr-bd-deductions')) $('pr-bd-deductions').textContent = money(t.profitDeductions);
+  if($('pr-bd-total-cost')) $('pr-bd-total-cost').textContent = money(t.totalComprehensiveCost);
+  if($('pr-bd-final-profit')){
+    $('pr-bd-final-profit').textContent = money(t.profit);
+    $('pr-bd-final-profit').style.color = t.profit >= 0 ? '#047857' : 'var(--red)';
+  }
+
+  // Partners profit share, withdrawals & final settlement table
+  const ppBody = $('profits-partners-body');
+  const rows = currentProject.sections.budget || [];
+  const totalShare = rows.reduce((a,r)=>a+num(r.share),0);
+  const totalPaid = rows.reduce((a,r)=>a+num(r.paid),0);
+  const totalWithdrawn = rows.reduce((a,r)=>a+num(r.withdrawn),0);
+  const distributedProfit = rows.length > 0 ? t.profit : 0;
+  const undrawnProfit = distributedProfit - totalWithdrawn;
+  const avgRoi = totalPaid > 0 ? (distributedProfit / totalPaid) * 100 : 0;
+
+  if($('profits-total-distributed')){
+    $('profits-total-distributed').textContent = money(distributedProfit);
+    $('profits-total-distributed').style.color = distributedProfit >= 0 ? 'var(--green)' : 'var(--red)';
+  }
+  if($('profits-total-withdrawn')) $('profits-total-withdrawn').textContent = money(totalWithdrawn);
+  if($('profits-undrawn-profit')){
+    $('profits-undrawn-profit').textContent = money(undrawnProfit);
+    $('profits-undrawn-profit').style.color = undrawnProfit >= 0 ? 'var(--green)' : 'var(--red)';
+  }
+  if($('profits-avg-roi')){
+    $('profits-avg-roi').textContent = fmt(avgRoi) + '%';
+    $('profits-avg-roi').style.color = avgRoi >= 0 ? 'var(--green)' : 'var(--red)';
+  }
+
+  if(ppBody){
+    if(rows.length === 0){
+      ppBody.innerHTML = `<tr><td colspan="6"><div class="empty-state">لا يوجد شركاء مسجلون في صفحة الميزانية</div></td></tr>`;
+    } else {
+      const editable = canCurrentUserEdit();
+      const activeEl = document.activeElement;
+      const isEditingWithdrawn = activeEl && activeEl.dataset?.field === 'withdrawn' && ppBody.contains(activeEl);
+      if(isEditingWithdrawn){
+        // Update only calculated cells in place so typing in withdrawn input isn't interrupted
+        ppBody.querySelectorAll('tr[data-idx]').forEach((tr, i) => {
+          const r = rows[i]; if(!r) return;
+          const st = calcPartnerRowStats(r, rows, totalShare, t.profit);
+          const sb = formatSettlementBadge(st.settlement);
+          const pCell = tr.querySelector('.pp-profit');
+          const sCell = tr.querySelector('.pp-settle');
+          if(pCell){ pCell.textContent = money(st.profitShare); pCell.style.color = st.profitShare >= 0 ? 'var(--green)' : 'var(--red)'; }
+          if(sCell) sCell.innerHTML = `<span class="settle-pill ${sb.cls}">${sb.text}</span>`;
+        });
+      } else {
+        ppBody.innerHTML = rows.map((r, i) => {
+          const st = calcPartnerRowStats(r, rows, totalShare, t.profit);
+          const sb = formatSettlementBadge(st.settlement);
+          const pColor = st.profitShare >= 0 ? 'var(--green)' : 'var(--red)';
+          return `<tr data-idx="${i}" data-key="budget">
+            <td><span class="row-num">${i+1}</span></td>
+            <td style="font-weight:800">${esc(r.name || 'فرد ' + (i+1))}</td>
+            <td style="direction:ltr;font-weight:700">${fmt(st.pct)}%</td>
+            <td class="pp-profit" style="direction:ltr;font-weight:900;color:${pColor}">${money(st.profitShare)}</td>
+            <td><input data-field="withdrawn" type="number" min="0" step="any" value="${r.withdrawn||''}" placeholder="0" ${editable?'':'disabled'} style="max-width:110px;margin:0 auto"></td>
+            <td class="pp-settle"><span class="settle-pill ${sb.cls}">${sb.text}</span></td>
+          </tr>`;
+        }).join('');
+      }
+    }
+  }
+
+  // All projects summary table
+  const apBody = $('all-projects-profits-body');
+  if(apBody){
+    let sumRev = 0, sumCost = 0, sumProf = 0;
+    apBody.innerHTML = allProjects.map((p, i) => {
+      const st = calcProjectComprehensiveStats(p);
+      sumRev += st.totalRevenue;
+      sumCost += st.totalComprehensiveCost;
+      sumProf += st.finalProfit;
+      const cur = p.project?.currency || 'ج.م';
+      const statusObj = STATUSES[p.status] || STATUSES.active;
+      const isCur = p.id === currentProject.id;
+      const pColor = st.finalProfit >= 0 ? 'var(--green)' : 'var(--red)';
+      return `<tr class="${isCur ? 'current-proj' : ''}" style="cursor:pointer" onclick="switchProject('${p.id}')">
+        <td><span class="row-num">${i+1}</span></td>
+        <td style="text-align:right;font-weight:800">${esc(p.project?.name || 'مشروع')} ${isCur ? '<small style="color:var(--green)">(الحالي)</small>' : ''}</td>
+        <td><span class="status-badge ${statusObj.cls}">${statusObj.label}</span></td>
+        <td style="direction:ltr;font-weight:700">${fmt(st.totalRevenue)} ${esc(cur)}</td>
+        <td style="direction:ltr;font-weight:700">${fmt(st.totalComprehensiveCost)} ${esc(cur)}</td>
+        <td style="direction:ltr;font-weight:900;color:${pColor}">${fmt(st.finalProfit)} ${esc(cur)}</td>
+        <td style="direction:ltr;font-weight:800;color:${pColor}">${fmt(st.margin)}%</td>
+      </tr>`;
+    }).join('');
+    if($('ap-count')) $('ap-count').textContent = allProjects.length;
+    if($('ap-total-rev')) $('ap-total-rev').textContent = money(sumRev);
+    if($('ap-total-cost')) $('ap-total-cost').textContent = money(sumCost);
+    if($('ap-total-profit')){
+      $('ap-total-profit').textContent = money(sumProf);
+      $('ap-total-profit').style.color = sumProf >= 0 ? '#047857' : 'var(--red)';
+    }
+  }
+}
+
+async function shareProfitsSummary(){
+  if(!currentProject) return toast('لا يوجد مشروع', 'err');
+  const t = computeTotals();
+  const rows = currentProject.sections.budget || [];
+  const totalShare = rows.reduce((a,r)=>a+num(r.share),0);
+  const lines = [
+    `🏆 تقرير الأرباح الشامل — ${currentProject.project?.name || 'المشروع'}`,
+    `📄 قيمة العقد: ${money(t.contract)}`,
+    `➕ إيرادات إضافية: ${money(t.extraProfits)}`,
+    `💰 إجمالي الإيرادات: ${money(t.totalRevenue)}`,
+    `💸 إجمالي التكاليف والخصومات: ${money(t.totalComprehensiveCost)}`,
+    `🏆 صافي الربح النهائي الشامل: ${money(t.profit)} (${fmt(t.margin)}%)`,
+    `💵 صافي الكاش المحقق: ${money((t.received + t.extraProfits) - (t.payments + t.profitDeductions))}`
+  ];
+  if(rows.length > 0){
+    lines.push(`───────────────`);
+    lines.push(`👥 توزيع الأرباح والتصفية النهائية للشركاء:`);
+    rows.forEach((r, i) => {
+      const st = calcPartnerRowStats(r, rows, totalShare, t.profit);
+      const sb = formatSettlementBadge(st.settlement);
+      lines.push(`${i+1}. ${r.name || 'فرد '+(i+1)}: نصيب الربح ${fmt(st.profitShare)} | مسحوبات ${fmt(st.withdrawn)} | التصفية: ${sb.text}`);
+    });
+  }
+  const text = lines.join('\n');
+  try{
+    if(navigator.share) await navigator.share({ title: 'تقرير الأرباح الشامل', text });
+    else if(navigator.clipboard?.writeText){ await navigator.clipboard.writeText(text); toast('تم نسخ تقرير الأرباح الشامل', 'ok'); }
+    else downloadBlob(text, 'text/plain;charset=utf-8', 'تقرير_الأرباح_الشامل.txt');
+  }catch(e){ if(e.name !== 'AbortError') toast('تعذرت المشاركة', 'err'); }
 }
 
 function onSearch(val){ document.querySelectorAll('tbody tr').forEach(tr => tr.style.display = tr.textContent.includes(val) ? '' : 'none'); }
@@ -1891,7 +2541,7 @@ async function saveNow(){
   try{ await saveProjectToCloud(currentProject); localStorage.setItem('lastProjectId',currentProject.id); const el=$('save-status'); if(el)el.textContent='☁️ محفوظ سحابياً · '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}); toast('تم حفظ المشروع سحابياً','success'); }
   catch(e){toast('تعذر الحفظ السحابي، جرّب مرة أخرى','err');}
 }
-function resetAll(){ if(!canCurrentUserEdit()) return toast('حسابك للقراءة فقط ولا يملك صلاحية التعديل', 'err');  if(confirm('مسح بيانات المشروع الحالي؟')) { pushUndo(); currentProject.sections = {wood:[],misc:[],concrete:[],transport:[],received:[],payments:[],budget:[]}; currentProject.project.contract = 0; fillProjectInputs(); renderAll(); saveStorage(); } }
+function resetAll(){ if(!canCurrentUserEdit()) return toast('حسابك للقراءة فقط ولا يملك صلاحية التعديل', 'err');  if(confirm('مسح بيانات المشروع الحالي؟')) { pushUndo(); currentProject.sections = {wood:[],misc:[],concrete:[],transport:[],received:[],payments:[],budget:[],extraProfits:[],profitDeductions:[]}; currentProject.project.contract = 0; fillProjectInputs(); renderAll(); saveStorage(); } }
 function toggleTheme(){ const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('calc-theme',t)}catch(e){} }
 function printPage(){ window.print(); }
 function safeFileName(s){return String(s||'project').replace(/[\\/:*?"<>|]+/g,'_').replace(/\s+/g,'_').slice(0,60)}
@@ -2097,6 +2747,12 @@ Object.assign(window, {
   clearAllShares,
   clearAllPaid,
   clearAllBudget,
+  distributeByPaid,
+  markAllPaid,
+  settleSinglePartner,
+  shareBudgetSummary,
+  shareProfitsSummary,
+  goBackFromProfits,
   toggleCollapse,
   showBackups,
   handleInstall,
