@@ -1656,9 +1656,9 @@ function renderSection(key){
   }
   const lockBtnHtml = (r, i) => {
     const locked = !!r.locked;
-    return `<button type="button" class="lock-btn ${locked ? 'locked' : ''}" data-lock="${i}" title="${locked ? 'معتمد ومقفل — اضغط لفك القفل' : 'اعتماد وقفل البند'}">${locked ? '🔒' : '🔓'}</button>`;
+    return `<button type="button" class="lock-btn ${locked ? 'locked' : ''}" data-lock="${i}" title="${locked ? 'مقفل — اضغط لفك القفل' : 'اعتماد وقفل البند'}">${locked ? '🔒' : '🔓'}</button>`;
   };
-  const lockBadgeHtml = r => r.locked ? '<span class="lock-badge">معتمد</span>' : '';
+  const lockBadgeHtml = _r => '';
 
   if(key === 'payments' || key === 'received' || key === 'extraProfits' || key === 'profitDeductions'){
     tbody.innerHTML = rows.map((r,i)=>{
@@ -1755,7 +1755,7 @@ function renderBudget(){
       <td><input data-field="paid" type="number" min="0" step="any" value="${r.paid||''}" placeholder="0"></td>
       <td class="row-net" style="color:${color}">${fmt(st.remain)}</td>
       <td><input data-field="notes" value="${esc(r.notes||'')}" placeholder="…"></td>
-      <td><div class="row-actions"><button type="button" class="lock-btn ${r.locked?'locked':''}" data-lock="${i}" title="${r.locked?'معتمد ومقفل':'اعتماد وقفل'}">${r.locked?'🔒':'🔓'}</button><button type="button" class="btn-settle-mini" onclick="settleSinglePartner(${i})" title="تسديد المتبقي عليه">✓ سداد</button><button type="button" class="dup" data-dup="${i}">📋</button><button type="button" class="del" data-del="${i}">✕</button></div></td>
+      <td><div class="row-actions"><button type="button" class="lock-btn ${r.locked?'locked':''}" data-lock="${i}" title="${r.locked?'مقفل':'اعتماد وقفل'}">${r.locked?'🔒':'🔓'}</button><button type="button" class="btn-settle-mini" onclick="settleSinglePartner(${i})" title="تسديد المتبقي عليه">✓ سداد</button><button type="button" class="dup" data-dup="${i}">📋</button><button type="button" class="del" data-del="${i}">✕</button></div></td>
     </tr>`;
   }).join('');
 }
@@ -2187,7 +2187,7 @@ document.addEventListener('click', e => {
     toast(rows[idx].locked ? 'تم اعتماد وقفل البند 🔒' : 'تم فك قفل البند 🔓', 'ok');
     return;
   }
-  if(del && rows[idx].locked) return toast('البند معتمد ومقفل — فك القفل أولاً للحذف', 'err');
+  if(del && rows[idx].locked) return toast('البند مقفل — فك القفل أولاً للحذف', 'err');
   pushUndo();
   if(del) rows.splice(idx,1);
   else rows.splice(idx+1,0,{...rows[idx],id:uid++,locked:false});
