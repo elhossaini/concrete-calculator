@@ -655,6 +655,18 @@ body.readonly-mode [onclick*="pickRestore"]{opacity:.45;pointer-events:none}
 .all-projects-table tr.current-proj{background:#f0fdf4!important;font-weight:800}
 [data-theme="dark"] .all-projects-table tr.current-proj{background:#052e16!important}
 
+
+.lock-btn{background:transparent;border:0;cursor:pointer;color:#94a3b8;font-size:.88rem;line-height:1;padding:6px 7px;border-radius:7px;transition:.15s}
+.lock-btn:hover{background:#dcfce7;color:#15803d}
+.lock-btn.locked{background:#dcfce7;color:#15803d;opacity:1}
+[data-theme="dark"] .lock-btn.locked{background:#052e16;color:#86efac}
+tbody tr.row-locked{background:rgba(22,163,74,.07)!important}
+[data-theme="dark"] tbody tr.row-locked{background:rgba(34,197,94,.11)!important}
+tbody tr.row-locked input:not([data-field="notes"]){pointer-events:none;opacity:.78;cursor:not-allowed}
+tbody tr.row-locked .del, tbody tr.row-locked .dup{opacity:.35;pointer-events:none}
+.lock-badge{display:inline-flex;align-items:center;gap:3px;font-size:.66rem;font-weight:800;color:#15803d;background:#dcfce7;border-radius:6px;padding:1px 6px;margin-inline-start:4px}
+[data-theme="dark"] .lock-badge{background:#052e16;color:#86efac}
+
 </style>
 </head>
 <body>
@@ -789,10 +801,14 @@ body.readonly-mode [onclick*="pickRestore"]{opacity:.45;pointer-events:none}
           <div class="toggle-switch"></div>
           <span id="wood-toggle-label">غير محتسبة</span>
         </div>
+        <div class="toggle-wrap" id="wood-cash-toggle" onclick="event.stopPropagation();toggleWoodDeductCash()" title="خصم المسدد من الخشب من الرصيد النقدي عند عدم احتساب الخشب في التكاليف" style="margin-inline-start:6px">
+          <div class="toggle-switch"></div>
+          <span id="wood-cash-toggle-label">يُخصم من النقدي</span>
+        </div>
         <span class="collapse-icon">▼</span>
       </h2>
       <div class="card-body">
-        <p class="hint wood-hint" id="wood-hint">⚠️ تكلفة الخشب معروضة بشكل منفصل -- <b>لا تدخل في إجمالي التكاليف ولا في حساب الربح</b>.</p>
+        <p class="hint wood-hint" id="wood-hint">⚠️ تكلفة الخشب معروضة بشكل منفصل -- <b>لا تدخل في إجمالي التكاليف ولا في حساب الربح</b>.<br>💡 <b>المسدد من الخشب:</b> اكتب في خانة الملاحظات <code>مسدد</code> أو <code>تم السداد</code> (أو <code>مسدد 5000</code> لسداد جزء) ليُحسب تلقائياً.</p>
         <div class="tbl-wrap"><table>
           <thead><tr><th>#</th><th>البيان</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th>ملاحظات</th><th></th></tr></thead>
           <tbody id="wood-body"></tbody>
@@ -801,7 +817,7 @@ body.readonly-mode [onclick*="pickRestore"]{opacity:.45;pointer-events:none}
         <div class="subtotal wood"><span id="wood-subtotal-label">إجمالي تكلفة الخشب (منفصلة)</span><b id="wood-total">0</b></div>
         <div class="wood-payment-grid">
           <div class="w-item"><span>💵 إجمالي الخشب</span><b id="wood-total-display">0</b></div>
-          <div class="w-item"><span>✅ المسدد من الخشب</span><input id="wood-paid-input" type="number" min="0" step="any" placeholder="0" oninput="onWoodPaid(this.value)"></div>
+          <div class="w-item"><span id="wood-paid-label">✅ المسدد من الخشب</span><input id="wood-paid-input" type="number" min="0" step="any" placeholder="0" oninput="onWoodPaid(this.value)"></div>
           <div class="w-item remaining" id="wood-remaining-item"><span>⏳ المتبقي</span><b id="wood-remaining-display">0</b></div>
         </div>
       </div>
@@ -1412,6 +1428,7 @@ function migrateProject(p){
   if(p.project.linkContractToConcrete === undefined) p.project.linkContractToConcrete = false;
   if(p.project.includeWoodInCosts === undefined) p.project.includeWoodInCosts = false;
   if(p.project.woodPaid === undefined) p.project.woodPaid = 0;
+  if(p.project.deductWoodPaidFromCash === undefined) p.project.deductWoodPaidFromCash = true;
   if(!p.sections) p.sections = {};
   ['wood','misc','concrete','transport','received','payments','budget','extraProfits','profitDeductions'].forEach(k => {
     if(!Array.isArray(p.sections[k])) p.sections[k] = [];
@@ -1487,7 +1504,7 @@ function createDefaultProject(){
   const today = new Date().toISOString().slice(0,10);
   return {
     id: 'p_' + Date.now() + Math.random().toString(36).slice(2,6), status: 'active',
-    project: { name:'مشروع جديد', client:'', date: today, currency:'ج.م', contract:0, includeWoodInCosts:false, woodPaid:0, notes:'', budgetTotal:0, linkBudgetToContract:false, linkContractToConcrete:false },
+    project: { name:'مشروع جديد', client:'', date: today, currency:'ج.م', contract:0, includeWoodInCosts:false, woodPaid:0, deductWoodPaidFromCash:true, notes:'', budgetTotal:0, linkBudgetToContract:false, linkContractToConcrete:false },
     sections: { wood:[], misc:[], concrete:[], transport:[], received:[], payments:[], budget:[], extraProfits:[], profitDeductions:[] }
   };
 }
@@ -1601,9 +1618,14 @@ function applyReadOnlyMode(){
   if(editable && currentProject?.project?.linkContractToConcrete && $('p-contract')){
     $('p-contract').disabled = true;
   }
+  if(editable && currentProject?.project?._woodPaidAutoFromNotes && $('wood-paid-input')){
+    $('wood-paid-input').disabled = true;
+  }
 
   const woodToggle = $('wood-include-toggle');
   if(woodToggle) woodToggle.style.pointerEvents = editable ? '' : 'none';
+  const woodCashToggle = $('wood-cash-toggle');
+  if(woodCashToggle) woodCashToggle.style.pointerEvents = editable ? '' : 'none';
   const budgetToggle = $('budget-link-toggle');
   if(budgetToggle) budgetToggle.style.pointerEvents = editable ? '' : 'none';
 }
@@ -1632,16 +1654,25 @@ function renderSection(key){
     tbody.innerHTML = `<tr><td colspan="10"><div class="empty-state">لا توجد بنود بعد -- اضغط "+ إضافة" تحت</div></td></tr>`;
     return;
   }
+  const lockBtnHtml = (r, i) => {
+    const locked = !!r.locked;
+    return `<button type="button" class="lock-btn ${locked ? 'locked' : ''}" data-lock="${i}" title="${locked ? 'معتمد ومقفل — اضغط لفك القفل' : 'اعتماد وقفل البند'}">${locked ? '🔒' : '🔓'}</button>`;
+  };
+  const lockBadgeHtml = r => r.locked ? '<span class="lock-badge">معتمد</span>' : '';
+
   if(key === 'payments' || key === 'received' || key === 'extraProfits' || key === 'profitDeductions'){
-    tbody.innerHTML = rows.map((r,i)=>`
-      <tr data-idx="${i}" data-key="${key}">
+    tbody.innerHTML = rows.map((r,i)=>{
+      const locked = !!r.locked;
+      return `
+      <tr data-idx="${i}" data-key="${key}" class="${locked ? 'row-locked' : ''}">
         <td><span class="row-num">${i+1}</span></td>
-        <td><input data-field="desc" value="${esc(r.desc)}" placeholder="البيان"></td>
+        <td><input data-field="desc" value="${esc(r.desc)}" placeholder="البيان">${lockBadgeHtml(r)}</td>
         <td><input data-field="date" type="date" value="${esc(r.date||'')}" style="max-width:140px;margin:0 auto"></td>
         <td><input data-field="price" type="number" min="0" step="any" value="${r.price||''}" placeholder="0" style="max-width:130px;margin:0 auto"></td>
         <td><input data-field="notes" value="${esc(r.notes||'')}" placeholder="…" style="max-width:140px;margin:0 auto"></td>
-        <td><div class="row-actions"><button type="button" class="dup" data-dup="${i}" title="نسخ">📋</button><button type="button" class="del" data-del="${i}" title="حذف">✕</button></div></td>
-      </tr>`).join('');
+        <td><div class="row-actions">${lockBtnHtml(r,i)}<button type="button" class="dup" data-dup="${i}" title="نسخ">📋</button><button type="button" class="del" data-del="${i}" title="حذف">✕</button></div></td>
+      </tr>`;
+    }).join('');
   } else if(key === 'concrete'){
     tbody.innerHTML = rows.map((r,i)=>{
       const labor = concreteRowLabor(r);
@@ -1650,9 +1681,10 @@ function renderSection(key){
       const invalid = expr && !isFormulaValid(expr);
       const resultClass = invalid ? 'formula-result invalid' : 'formula-result';
       const resultText = invalid ? '⚠ غير صالحة' : '= ' + fmt(labor);
-      return `<tr data-idx="${i}" data-key="${key}">
+      const locked = !!r.locked;
+      return `<tr data-idx="${i}" data-key="${key}" class="${locked ? 'row-locked' : ''}">
         <td><span class="row-num">${i+1}</span></td>
-        <td><input data-field="desc" value="${esc(r.desc)}" placeholder="البند"></td>
+        <td><input data-field="desc" value="${esc(r.desc)}" placeholder="البند">${lockBadgeHtml(r)}</td>
         <td class="labor-cell"><div class="labor-wrap">
           <input data-field="laborInput" type="text" value="${esc(expr)}" placeholder="4*400*3" dir="ltr">
           <div class="${resultClass}">${resultText}</div>
@@ -1662,20 +1694,26 @@ function renderSection(key){
         <td class="row-total">${fmt(concreteRowValue(r))}</td>
         <td class="row-net" style="color:${net>=0?'var(--green)':'var(--red)'}">${fmt(net)}</td>
         <td><input data-field="notes" value="${esc(r.notes||'')}" placeholder="…" style="max-width:120px;margin:0 auto"></td>
-        <td><div class="row-actions"><button type="button" class="dup" data-dup="${i}">📋</button><button type="button" class="del" data-del="${i}">✕</button></div></td>
+        <td><div class="row-actions">${lockBtnHtml(r,i)}<button type="button" class="dup" data-dup="${i}">📋</button><button type="button" class="del" data-del="${i}">✕</button></div></td>
       </tr>`;
     }).join('');
   } else {
-    tbody.innerHTML = rows.map((r,i)=>`
-      <tr data-idx="${i}" data-key="${key}">
+    tbody.innerHTML = rows.map((r,i)=>{
+      const woodPaidInfo = key === 'wood' ? parseWoodRowPaidFromNotes(r) : { matched: false, amount: 0 };
+      const locked = !!r.locked;
+      const rowStyle = (!locked && woodPaidInfo.matched) ? ' style="background:rgba(22,163,74,.08)"' : '';
+      const notePh = key === 'wood' ? 'اكتب: مسدد أو مسدد 5000' : '…';
+      return `
+      <tr data-idx="${i}" data-key="${key}" class="${locked ? 'row-locked' : ''}"${rowStyle}>
         <td><span class="row-num">${i+1}</span></td>
-        <td><input data-field="desc" value="${esc(r.desc)}" placeholder="البيان"></td>
+        <td><input data-field="desc" value="${esc(r.desc)}" placeholder="البيان">${lockBadgeHtml(r)}</td>
         <td><input data-field="qty" type="number" min="0" step="any" value="${r.qty||''}" placeholder="0" style="max-width:90px;margin:0 auto"></td>
         <td><input data-field="price" type="number" min="0" step="any" value="${r.price||''}" placeholder="0" style="max-width:110px;margin:0 auto"></td>
         <td class="row-total">${fmt(rowTotal(r))}</td>
-        <td><input data-field="notes" value="${esc(r.notes||'')}" placeholder="…" style="max-width:140px;margin:0 auto"></td>
-        <td><div class="row-actions"><button type="button" class="dup" data-dup="${i}">📋</button><button type="button" class="del" data-del="${i}">✕</button></div></td>
-      </tr>`).join('');
+        <td><input data-field="notes" value="${esc(r.notes||'')}" placeholder="${notePh}" style="max-width:160px;margin:0 auto"></td>
+        <td><div class="row-actions">${lockBtnHtml(r,i)}<button type="button" class="dup" data-dup="${i}">📋</button><button type="button" class="del" data-del="${i}">✕</button></div></td>
+      </tr>`;
+    }).join('');
   }
 }
 
@@ -1710,14 +1748,14 @@ function renderBudget(){
   tbody.innerHTML = rows.map((r,i) => {
     const st = calcPartnerRowStats(r, rows, totalShare, projectProfit);
     const color = st.remain > 0 ? 'var(--red)' : 'var(--green)';
-    return `<tr data-idx="${i}" data-key="budget">
+    return `<tr data-idx="${i}" data-key="budget" class="${r.locked?'row-locked':''}">
       <td><span class="row-num">${i+1}</span></td>
       <td><input data-field="name" value="${esc(r.name||'')}" placeholder="الاسم"></td>
       <td><input data-field="share" type="number" min="0" step="any" value="${r.share||''}" placeholder="0"></td>
       <td><input data-field="paid" type="number" min="0" step="any" value="${r.paid||''}" placeholder="0"></td>
       <td class="row-net" style="color:${color}">${fmt(st.remain)}</td>
       <td><input data-field="notes" value="${esc(r.notes||'')}" placeholder="…"></td>
-      <td><div class="row-actions"><button type="button" class="btn-settle-mini" onclick="settleSinglePartner(${i})" title="تسديد المتبقي عليه">✓ سداد</button><button type="button" class="dup" data-dup="${i}">📋</button><button type="button" class="del" data-del="${i}">✕</button></div></td>
+      <td><div class="row-actions"><button type="button" class="lock-btn ${r.locked?'locked':''}" data-lock="${i}" title="${r.locked?'معتمد ومقفل':'اعتماد وقفل'}">${r.locked?'🔒':'🔓'}</button><button type="button" class="btn-settle-mini" onclick="settleSinglePartner(${i})" title="تسديد المتبقي عليه">✓ سداد</button><button type="button" class="dup" data-dup="${i}">📋</button><button type="button" class="del" data-del="${i}">✕</button></div></td>
     </tr>`;
   }).join('');
 }
@@ -1731,10 +1769,20 @@ function syncWoodToggleUI(){
   $('wood-subtotal-label').textContent = include ? 'إجمالي تكلفة الخشب (محتسبة)' : 'إجمالي تكلفة الخشب (منفصلة)';
   const hint = $('wood-hint');
   hint.classList.toggle('active', include);
-  hint.innerHTML = include ? '✅ تكلفة الخشب <b>محتسبة ضمن إجمالي التكاليف</b>.' : '⚠️ تكلفة الخشب معروضة بشكل منفصل -- <b>لا تدخل في إجمالي التكاليف ولا في حساب الربح</b>.';
+  hint.innerHTML = (include ? '✅ تكلفة الخشب <b>محتسبة ضمن إجمالي التكاليف</b>.' : '⚠️ تكلفة الخشب معروضة بشكل منفصل -- <b>لا تدخل في إجمالي التكاليف ولا في حساب الربح</b>.') + '<br>💡 <b>المسدد من الخشب:</b> اكتب في خانة الملاحظات <code>مسدد</code> أو <code>تم السداد</code> (أو <code>مسدد 5000</code> لسداد جزء) ليُحسب تلقائياً.';
   $('wood-breakdown-row').classList.toggle('included', include);
   $('wood-breakdown-note').textContent = include ? 'محتسبة داخل التكاليف' : 'غير محتسبة في التكاليف والربح';
   $('costs-label').textContent = include ? 'إجمالي التكاليف (شامل الخشب)' : 'إجمالي التكاليف (بدون خشب)';
+  const cashTog = $('wood-cash-toggle');
+  const cashLbl = $('wood-cash-toggle-label');
+  const deductCash = currentProject.project.deductWoodPaidFromCash !== false;
+  if(cashTog){
+    cashTog.style.display = include ? 'none' : 'inline-flex';
+    cashTog.classList.toggle('active', deductCash);
+  }
+  if(cashLbl){
+    cashLbl.textContent = deductCash ? 'يُخصم من النقدي' : 'لا يُخصم من النقدي';
+  }
 }
 
 function syncContractLinkUI(){
@@ -1790,8 +1838,53 @@ function syncBudgetLinkUI(){
 }
 
 /* ============ COMPUTE ============ */
+function parseWoodRowPaidFromNotes(r){
+  const noteRaw = String(r.notes || '').trim();
+  if(!noteRaw) return { matched: false, amount: 0 };
+  // Normalize Arabic digits to English digits
+  const note = noteRaw.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  // Check for "غير مسدد" / "مش مسدد" / "لم يسدد" negation first
+  if(/(غير|مش|لم)\s*(مسدد|مسسد|مدفوع|يسدد)/.test(note)) return { matched: false, amount: 0 };
+  // Check for paid keywords: مسدد، مسسد، مدفوع، تم السداد، تم الدفع، خالص، سداد
+  const paidRegex = /(مسدد|مسسد|مدفوع|تم\s*السداد|تم\s*الدفع|خالص|سداد)/;
+  if(!paidRegex.test(note)) return { matched: false, amount: 0 };
+  // Check if a specific partial amount is written in the note (e.g., "مسدد 5000" or "5000 مسدد" or "مسدد: 2,500.5")
+  const afterMatch = note.match(/(?:مسدد|مسسد|مدفوع|تم\s*السداد|تم\s*الدفع|خالص|سداد)\s*[:\-]?\s*([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)/);
+  if(afterMatch){
+    return { matched: true, amount: num(afterMatch[1].replace(/,/g, '')) };
+  }
+  const beforeMatch = note.match(/([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)\s*[:\-]?\s*(?:مسدد|مسسد|مدفوع|تم\s*السداد|تم\s*الدفع|خالص|سداد)/);
+  if(beforeMatch){
+    return { matched: true, amount: num(beforeMatch[1].replace(/,/g, '')) };
+  }
+  // No specific number -> full row total is paid
+  return { matched: true, amount: rowTotal(r) };
+}
+
+function calcAutoWoodPaidFromNotes(){
+  const rows = currentProject?.sections?.wood || [];
+  let hasAnyMatched = false;
+  let totalAuto = 0;
+  rows.forEach(r => {
+    const res = parseWoodRowPaidFromNotes(r);
+    if(res.matched){
+      hasAnyMatched = true;
+      totalAuto += res.amount;
+    }
+  });
+  return { hasAnyMatched, totalAuto };
+}
+
 function computeTotals(){
   const wood = sum('wood');
+  const autoWoodFromNotes = calcAutoWoodPaidFromNotes();
+  if(autoWoodFromNotes.hasAnyMatched){
+    currentProject.project.woodPaid = autoWoodFromNotes.totalAuto;
+    currentProject.project._woodPaidAutoFromNotes = true;
+  } else if(currentProject.project._woodPaidAutoFromNotes){
+    currentProject.project.woodPaid = num(currentProject.project.woodPaidManual || 0);
+    currentProject.project._woodPaidAutoFromNotes = false;
+  }
   const woodPaid = num(currentProject.project.woodPaid);
   const woodRemaining = wood - woodPaid;
   const misc = sum('misc'), transport = sum('transport');
@@ -1830,7 +1923,9 @@ function computeTotals(){
   const partnerWithdrawn = budgetRows.reduce((a,r) => a + num(r.withdrawn), 0);
   const partnerRemain = partnerShare - partnerPaid;
 
-  const cash = received + extraProfits + partnerPaid - payments - profitDeductions - partnerWithdrawn;
+  const deductWoodCash = currentProject.project.deductWoodPaidFromCash !== false;
+  const woodCashDeduction = (!includeWood && deductWoodCash) ? woodPaid : 0;
+  const cash = received + extraProfits + partnerPaid - payments - woodCashDeduction - profitDeductions - partnerWithdrawn;
   return {wood, woodPaid, woodRemaining, misc, concreteLabor, transport, payments, manualPayments, autoWoodPaid, received, costs, contract, baseProfit, baseMargin, extraProfits, profitDeductions, totalRevenue, totalComprehensiveCost, profit, margin, remain, cash, includeWood, partnerShare, partnerPaid, partnerWithdrawn, partnerRemain, budgetRows};
 }
 
@@ -1844,7 +1939,14 @@ function updateTotals(){
   $('wood-total-display').textContent = money(t.wood);
   $('wood-remaining-display').textContent = money(t.woodRemaining);
   $('wood-remaining-item').classList.toggle('neg', t.woodRemaining < 0);
-  const wp = $('wood-paid-input'); if(wp && document.activeElement !== wp && num(wp.value) !== t.woodPaid) wp.value = t.woodPaid || '';
+  const wp = $('wood-paid-input');
+  const wpLbl = $('wood-paid-label');
+  const isAutoWoodNotes = !!currentProject.project._woodPaidAutoFromNotes;
+  if(wpLbl) wpLbl.textContent = '✅ المسدد من الخشب';
+  if(wp){
+    wp.disabled = isAutoWoodNotes || !canCurrentUserEdit();
+    if(document.activeElement !== wp && num(wp.value) !== t.woodPaid) wp.value = t.woodPaid || '';
+  }
 
   $('misc-total').textContent = money(sum('misc'));
   $('concrete-total').textContent = money(cLabor);
@@ -2030,6 +2132,7 @@ document.addEventListener('input', e => {
   const field = input.dataset.field;
   const row = currentProject.sections?.[key]?.[idx];
   if(!row) return;
+  if(row.locked && input.dataset.field !== 'notes') return;
 
   if(key === 'concrete' && field === 'laborInput') {
     row.laborInput = input.value;
@@ -2054,6 +2157,10 @@ document.addEventListener('input', e => {
   } else if(key !== 'payments' && key !== 'received' && key !== 'extraProfits' && key !== 'profitDeductions') {
     const totalCell = tr.querySelector('.row-total');
     if(totalCell) totalCell.textContent = fmt(rowTotal(row));
+    if(key === 'wood'){
+      const wpInfo = parseWoodRowPaidFromNotes(row);
+      tr.style.background = wpInfo.matched ? 'rgba(22,163,74,.08)' : '';
+    }
   }
   updateTotals();
   updateBudgetTotals();
@@ -2061,19 +2168,29 @@ document.addEventListener('input', e => {
 });
 
 document.addEventListener('click', e => {
+  const lockBtn = e.target.closest('[data-lock]');
   const del = e.target.closest('[data-del]');
   const dup = e.target.closest('[data-dup]');
-  if(!del && !dup) return;
+  if(!lockBtn && !del && !dup) return;
   if(!canCurrentUserEdit()) return toast('حسابك للقراءة فقط ولا يملك صلاحية التعديل', 'err');
   const tr = e.target.closest('tr[data-idx][data-key]');
   if(!tr || !currentProject) return;
   const key = tr.dataset.key;
-  const idx = Number(del ? del.dataset.del : dup.dataset.dup);
+  const idx = Number(lockBtn ? lockBtn.dataset.lock : (del ? del.dataset.del : dup.dataset.dup));
   const rows = currentProject.sections[key];
   if(!Array.isArray(rows) || !rows[idx]) return;
+  if(lockBtn){
+    pushUndo();
+    rows[idx].locked = !rows[idx].locked;
+    if(key === 'budget') renderBudget(); else renderSection(key);
+    saveStorage();
+    toast(rows[idx].locked ? 'تم اعتماد وقفل البند 🔒' : 'تم فك قفل البند 🔓', 'ok');
+    return;
+  }
+  if(del && rows[idx].locked) return toast('البند معتمد ومقفل — فك القفل أولاً للحذف', 'err');
   pushUndo();
   if(del) rows.splice(idx,1);
-  else rows.splice(idx+1,0,{...rows[idx],id:uid++});
+  else rows.splice(idx+1,0,{...rows[idx],id:uid++,locked:false});
   if(key === 'budget') renderBudget(); else renderSection(key);
   updateTotals(); updateBudgetTotals(); saveStorage();
   toast(del ? 'تم حذف البند' : 'تم نسخ البند','ok');
@@ -2094,6 +2211,8 @@ function onWoodPaid(v){
   if(!currentProject) return;
   const val = Math.max(0, num(v));
   currentProject.project.woodPaid = val;
+  currentProject.project.woodPaidManual = val;
+  currentProject.project._woodPaidAutoFromNotes = false;
   updateTotals();
   saveStorage();
 }
@@ -2182,6 +2301,18 @@ function toggleWoodInclude(){
   syncWoodToggleUI();
   updateTotals();
   saveStorage();
+}
+
+function toggleWoodDeductCash(){
+  if(!canCurrentUserEdit()) return toast('حسابك للقراءة فقط ولا يملك صلاحية التعديل', 'err');
+  if(!currentProject) return;
+  pushUndo();
+  const cur = currentProject.project.deductWoodPaidFromCash !== false;
+  currentProject.project.deductWoodPaidFromCash = !cur;
+  syncWoodToggleUI();
+  updateTotals();
+  saveStorage();
+  toast(currentProject.project.deductWoodPaidFromCash ? 'تم تفعيل خصم المسدد من الخشب من الرصيد النقدي' : 'تم إيقاف خصم المسدد من الخشب من الرصيد النقدي', 'ok');
 }
 
 function toggleBudgetLink(){
@@ -2795,6 +2926,7 @@ Object.assign(window, {
   deleteProject,
   switchPage,
   toggleWoodInclude,
+  toggleWoodDeductCash,
   saveNow,
   resetAll,
   toggleTheme,
