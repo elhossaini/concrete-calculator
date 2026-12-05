@@ -863,14 +863,35 @@ tbody tr.row-locked .del, tbody tr.row-locked .dup{opacity:.35;pointer-events:no
     </section>
 
     <section class="card" data-section="transport">
-      <h2 onclick="toggleCollapse('transport')"><span class="icon">🚚</span> مصروفات نقل ومعدات <span class="collapse-icon">▼</span></h2>
+      <h2 onclick="toggleCollapse('transport')"><span class="icon">🚚</span> مصروفات نقل ومعدات وأخرى <span class="collapse-icon">▼</span></h2>
       <div class="card-body">
         <div class="tbl-wrap"><table>
           <thead><tr><th>#</th><th>البيان</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th>ملاحظات</th><th></th></tr></thead>
           <tbody id="transport-body"></tbody>
         </table></div>
         <button class="add-row" onclick="addRow('transport')">+ إضافة بند نقل/معدات</button>
-        <div class="subtotal"><span>إجمالي مصروفات النقل والمعدات</span><b id="transport-total">0</b></div>
+        <div class="subtotal"><span>إجمالي مصروفات النقل والمعدات وأخرى</span><b id="transport-total">0</b></div>
+      </div>
+    </section>
+
+    <section class="card" data-section="contractorPayments" style="border:1.5px solid #bae6fd">
+      <h2 onclick="toggleCollapse('contractorPayments')" style="color:var(--primary-2)">
+        <span class="icon">👷</span> مدفوعات سداد المقاول
+        <span class="collapse-icon">▼</span>
+      </h2>
+      <div class="card-body">
+        <p class="hint" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:8px 12px;color:#0369a1">💡 دفعات سداد المقاول — تُضاف تلقائياً إلى <b>إجمالي المدفوعات الكلية</b> وتُقارن مع مستحقات الصنايعية.</p>
+        <div class="tbl-wrap"><table style="min-width:640px">
+          <thead><tr style="background:var(--primary-2)"><th style="background:var(--primary-2)">#</th><th style="background:var(--primary-2)">البيان</th><th style="background:var(--primary-2)">التاريخ</th><th style="background:var(--primary-2)">المبلغ</th><th style="background:var(--primary-2)">ملاحظات</th><th style="background:var(--primary-2)"></th></tr></thead>
+          <tbody id="contractorPayments-body"></tbody>
+        </table></div>
+        <button class="add-row" onclick="addRow('contractorPayments')">+ إضافة دفعة سداد مقاول</button>
+        <div class="subtotal"><span>إجمالي مدفوعات سداد المقاول</span><b id="contractorPayments-total">0</b></div>
+        <div class="concrete-split" style="margin-top:8px">
+          <div class="s"><span>مستحقات الصنايعية</span><b id="cp-labor-due">0</b></div>
+          <div class="s value"><span>المسدد للمقاول</span><b id="cp-labor-paid">0</b></div>
+          <div class="s net" id="cp-labor-remain-box"><span>المتبقي</span><b id="cp-labor-remain">0</b></div>
+        </div>
       </div>
     </section>
 
@@ -912,7 +933,7 @@ tbody tr.row-locked .del, tbody tr.row-locked .dup{opacity:.35;pointer-events:no
         <div class="breakdown">
           <div class="brow"><span>المسامير والشامبر والبسكوت</span><b id="r-misc">0</b></div>
           <div class="brow"><span>الصنايعية (الخرسانة)</span><b id="r-concrete">0</b></div>
-          <div class="brow"><span>مصروفات نقل ومعدات</span><b id="r-transport">0</b></div>
+          <div class="brow"><span>مصروفات نقل ومعدات وأخرى</span><b id="r-transport">0</b></div>
           <div class="brow total"><span id="costs-label">إجمالي التكاليف (بدون خشب)</span><b id="r-costs">0</b></div>
           <div class="brow wood-separate" id="wood-breakdown-row">
             <span>🪵 تكلفة الخشب <span class="note-small" id="wood-breakdown-note">غير محتسبة</span></span>
@@ -921,6 +942,9 @@ tbody tr.row-locked .del, tbody tr.row-locked .dup{opacity:.35;pointer-events:no
           <div class="brow"><span>✅ المسدد من الخشب</span><b id="r-wood-paid">0</b></div>
           <div class="brow"><span>⏳ المتبقي من الخشب</span><b id="r-wood-remaining">0</b></div>
           <div class="brow"><span id="payments-breakdown-label">المدفوعات الكلية</span><b id="r-payments">0</b></div>
+          <div class="brow sub-note" id="r-contractor-pay-row" style="display:none;background:linear-gradient(90deg,#f0f9ff,#f8fafc);border-color:#7dd3fc">
+            <span style="color:#0369a1">↳ منها سداد المقاول</span><b id="r-contractor-paid" style="color:#0369a1">0</b>
+          </div>
           <div class="brow sub-note" id="r-auto-wood-row" style="display:none">
             <span>↳ منها المسدد من الخشب</span><b id="r-auto-wood-paid">0</b>
           </div>
@@ -1156,7 +1180,7 @@ tbody tr.row-locked .del, tbody tr.row-locked .dup{opacity:.35;pointer-events:no
           <div class="brow" style="background:#eff6ff"><span style="color:var(--primary-2);font-weight:800">= إجمالي الإيرادات الشاملة</span><b id="pr-bd-total-rev" style="color:var(--primary-2)">0</b></div>
           <div class="brow"><span>🔩 المسامير والشامبر والبسكوت</span><b id="pr-bd-misc">0</b></div>
           <div class="brow"><span>🧱 الصنايعية (الخرسانة)</span><b id="pr-bd-concrete">0</b></div>
-          <div class="brow"><span>🚚 مصروفات النقل والمعدات</span><b id="pr-bd-transport">0</b></div>
+          <div class="brow"><span>🚚 مصروفات النقل والمعدات وأخرى</span><b id="pr-bd-transport">0</b></div>
           <div class="brow" id="pr-bd-wood-row"><span>🪵 تكلفة الخشب <span class="note-small" id="pr-bd-wood-note"></span></span><b id="pr-bd-wood">0</b></div>
           <div class="brow"><span>➖ مصروفات إدارية وخصومات</span><b id="pr-bd-deductions" style="color:var(--red)">0</b></div>
           <div class="brow total"><span>= إجمالي التكاليف والخصومات الشاملة</span><b id="pr-bd-total-cost">0</b></div>
@@ -1292,7 +1316,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const COLLAPSE_KEY = 'calc-collapse';
 const PAGE_KEY = 'calc-active-page';
-const SECTIONS = ['wood','misc','concrete','transport','received','payments','budget','extraProfits','profitDeductions'];
+const SECTIONS = ['wood','misc','concrete','transport','received','payments','contractorPayments','budget','extraProfits','profitDeductions'];
 const STATUSES = { active:{label:'نشط',cls:'active'}, completed:{label:'منتهي',cls:'completed'}, paused:{label:'موقوف',cls:'paused'} };
 const COLORS = { misc:'#8b5cf6', concrete:'#0ea5e9', transport:'#10b981', wood:'#f59e0b' };
 
@@ -1430,7 +1454,7 @@ function migrateProject(p){
   if(p.project.woodPaid === undefined) p.project.woodPaid = 0;
   if(p.project.deductWoodPaidFromCash === undefined) p.project.deductWoodPaidFromCash = true;
   if(!p.sections) p.sections = {};
-  ['wood','misc','concrete','transport','received','payments','budget','extraProfits','profitDeductions'].forEach(k => {
+  ['wood','misc','concrete','transport','received','payments','contractorPayments','budget','extraProfits','profitDeductions'].forEach(k => {
     if(!Array.isArray(p.sections[k])) p.sections[k] = [];
   });
 }
@@ -1505,7 +1529,7 @@ function createDefaultProject(){
   return {
     id: 'p_' + Date.now() + Math.random().toString(36).slice(2,6), status: 'active',
     project: { name:'مشروع جديد', client:'', date: today, currency:'ج.م', contract:0, includeWoodInCosts:false, woodPaid:0, deductWoodPaidFromCash:true, notes:'', budgetTotal:0, linkBudgetToContract:false, linkContractToConcrete:false },
-    sections: { wood:[], misc:[], concrete:[], transport:[], received:[], payments:[], budget:[], extraProfits:[], profitDeductions:[] }
+    sections: { wood:[], misc:[], concrete:[], transport:[], received:[], payments:[], contractorPayments:[], budget:[], extraProfits:[], profitDeductions:[] }
   };
 }
 
@@ -1660,7 +1684,7 @@ function renderSection(key){
   };
   const lockBadgeHtml = _r => '';
 
-  if(key === 'payments' || key === 'received' || key === 'extraProfits' || key === 'profitDeductions'){
+  if(key === 'payments' || key === 'contractorPayments' || key === 'received' || key === 'extraProfits' || key === 'profitDeductions'){
     tbody.innerHTML = rows.map((r,i)=>{
       const locked = !!r.locked;
       return `
@@ -1890,10 +1914,11 @@ function computeTotals(){
   const misc = sum('misc'), transport = sum('transport');
   const concreteLabor = sumConcreteLabor();
   const manualPayments = sum('payments');
+  const contractorPaid = sum('contractorPayments');
   const received = sum('received');
   const includeWood = !!currentProject.project.includeWoodInCosts;
   const autoWoodPaid = includeWood ? woodPaid : 0;
-  const payments = manualPayments + autoWoodPaid;
+  const payments = manualPayments + contractorPaid + autoWoodPaid;
   const costs = misc + concreteLabor + transport + (includeWood ? wood : 0);
   const concreteVal = sumConcreteValue();
   if(currentProject.project.linkContractToConcrete){
@@ -1926,7 +1951,7 @@ function computeTotals(){
   const deductWoodCash = currentProject.project.deductWoodPaidFromCash !== false;
   const woodCashDeduction = (!includeWood && deductWoodCash) ? woodPaid : 0;
   const cash = received + extraProfits + partnerPaid - payments - woodCashDeduction - profitDeductions - partnerWithdrawn;
-  return {wood, woodPaid, woodRemaining, misc, concreteLabor, transport, payments, manualPayments, autoWoodPaid, received, costs, contract, baseProfit, baseMargin, extraProfits, profitDeductions, totalRevenue, totalComprehensiveCost, profit, margin, remain, cash, includeWood, partnerShare, partnerPaid, partnerWithdrawn, partnerRemain, budgetRows};
+  return {wood, woodPaid, woodRemaining, misc, concreteLabor, transport, payments, manualPayments, contractorPaid, autoWoodPaid, received, costs, contract, baseProfit, baseMargin, extraProfits, profitDeductions, totalRevenue, totalComprehensiveCost, profit, margin, remain, cash, includeWood, partnerShare, partnerPaid, partnerWithdrawn, partnerRemain, budgetRows};
 }
 
 function updateTotals(){
@@ -1953,7 +1978,24 @@ function updateTotals(){
   $('transport-total').textContent = money(sum('transport'));
   $('received-total').textContent = money(sum('received'));
 
-  $('payments-label').textContent = t.includeWood ? 'إجمالي المدفوعات (شامل الخشب)' : 'إجمالي المدفوعات';
+  if($('contractorPayments-total')) $('contractorPayments-total').textContent = money(t.contractorPaid);
+  if($('cp-labor-due')) $('cp-labor-due').textContent = money(cLabor);
+  if($('cp-labor-paid')) $('cp-labor-paid').textContent = money(t.contractorPaid);
+  const cpRemain = cLabor - t.contractorPaid;
+  if($('cp-labor-remain')) $('cp-labor-remain').textContent = money(cpRemain);
+  if($('cp-labor-remain-box')) $('cp-labor-remain-box').classList.toggle('neg', cpRemain > 0);
+
+  const rCpRow = $('r-contractor-pay-row');
+  if(rCpRow){
+    if(t.contractorPaid > 0){
+      rCpRow.style.display = 'flex';
+      if($('r-contractor-paid')) $('r-contractor-paid').textContent = money(t.contractorPaid);
+    } else {
+      rCpRow.style.display = 'none';
+    }
+  }
+
+  $('payments-label').textContent = t.includeWood ? 'إجمالي المدفوعات (شامل الخشب وسداد المقاول)' : 'إجمالي المدفوعات (شامل سداد المقاول)';
   $('payments-total').textContent = money(t.payments);
 
   const autoNote = $('auto-wood-note');
@@ -2154,7 +2196,7 @@ document.addEventListener('input', e => {
     const cells = tr.querySelectorAll('.row-total, .row-net');
     if(cells[0]) cells[0].textContent = fmt(concreteRowValue(row));
     if(cells[1]) { const net = concreteRowNet(row); cells[1].textContent = fmt(net); cells[1].style.color = net >= 0 ? 'var(--green)' : 'var(--red)'; }
-  } else if(key !== 'payments' && key !== 'received' && key !== 'extraProfits' && key !== 'profitDeductions') {
+  } else if(key !== 'payments' && key !== 'contractorPayments' && key !== 'received' && key !== 'extraProfits' && key !== 'profitDeductions') {
     const totalCell = tr.querySelector('.row-total');
     if(totalCell) totalCell.textContent = fmt(rowTotal(row));
     if(key === 'wood'){
@@ -2745,7 +2787,7 @@ async function saveNow(){
   try{ await saveProjectToCloud(currentProject); localStorage.setItem('lastProjectId',currentProject.id); const el=$('save-status'); if(el)el.textContent='☁️ محفوظ سحابياً · '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}); toast('تم حفظ المشروع سحابياً','success'); }
   catch(e){toast('تعذر الحفظ السحابي، جرّب مرة أخرى','err');}
 }
-function resetAll(){ if(!canCurrentUserEdit()) return toast('حسابك للقراءة فقط ولا يملك صلاحية التعديل', 'err');  if(confirm('مسح بيانات المشروع الحالي؟')) { pushUndo(); currentProject.sections = {wood:[],misc:[],concrete:[],transport:[],received:[],payments:[],budget:[],extraProfits:[],profitDeductions:[]}; currentProject.project.contract = 0; fillProjectInputs(); renderAll(); saveStorage(); } }
+function resetAll(){ if(!canCurrentUserEdit()) return toast('حسابك للقراءة فقط ولا يملك صلاحية التعديل', 'err');  if(confirm('مسح بيانات المشروع الحالي؟')) { pushUndo(); currentProject.sections = {wood:[],misc:[],concrete:[],transport:[],received:[],payments:[],contractorPayments:[],budget:[],extraProfits:[],profitDeductions:[]}; currentProject.project.contract = 0; fillProjectInputs(); renderAll(); saveStorage(); } }
 function toggleTheme(){ const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('calc-theme',t)}catch(e){} }
 function printPage(){ window.print(); }
 function safeFileName(s){return String(s||'project').replace(/[\\/:*?"<>|]+/g,'_').replace(/\s+/g,'_').slice(0,60)}

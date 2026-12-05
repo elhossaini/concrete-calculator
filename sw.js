@@ -1,4 +1,4 @@
-const CACHE_NAME = 'concrete-calc-v19';
+const CACHE_NAME = 'concrete-calc-v22';
 const ASSETS = [
   './',
   './index.html',
